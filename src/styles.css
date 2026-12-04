@@ -76,3 +76,4 @@
 .page-heading h1{max-width:none;white-space:nowrap}
 @media(max-width:360px){.page-heading h1{font-size:26px}}
 .topbar-actions .button-small{min-height:36px;padding:7px 12px}
+.card-title-button,.gauge-button{border:0;background:transparent;color:inherit;text-align:left}.card-title-button{width:100%;cursor:pointer}.gauge-button{padding:0}.gauge-legend button{display:flex;gap:8px;align-items:center;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0}.staffing-detail-row{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--border)}.staffing-detail-row .muted{grid-column:2}.course-lms-id{font-size:12px;margin-top:4px}

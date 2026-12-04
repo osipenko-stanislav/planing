@@ -18,7 +18,7 @@ export const personSchema = z.object({
   name: z.string().trim(),
   employeeId: z.string(),
   status: z.enum(hireStatuses),
-  positionType: z.enum(positionTypes), employmentType: z.string(), masterId: z.string(),
+  positionType: z.string().refine(v => [...positionTypes, ...basePositionTypes].includes(v as never), 'Выбери тип оформления'), employmentType: z.string(), masterId: z.string(),
   candyUrl: optionalUrl,
   jiraUrl: optionalUrl,
   tworkUrl: optionalUrl,

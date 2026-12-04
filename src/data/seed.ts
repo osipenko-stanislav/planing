@@ -28,6 +28,8 @@ export function createSeed(): Database {
       { id: 'product-analytics', directionIds: ['business'], name: 'Продуктовая аналитика', year: '2026', semester: 'Осень', levels: ['ДПО'], intake: '2026', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { ...plan, 'Лектор': 1 } },
       { id: 'linear-algebra', directionIds: ['mathematics'], name: 'Линейная алгебра', year: '2025', semester: 'Осень', levels: ['БАК'], intake: '2025', launch: 'Повторный', groups: 6, lectures: 6, seminars: 3, plan: { ...plan } },
       { id: 'web-development', directionIds: ['computer-science'], name: 'Современная веб-разработка', year: '2026', semester: 'Лето', levels: ['ДПО'], intake: '2026', launch: 'Новый', groups: 2, lectures: 2, seminars: 2, plan: { ...plan, 'Ассистент': 2 } },
+      { id: 'spring-2027-math', directionIds: ['mathematics'], name: 'Математическое моделирование', year: '2027', semester: 'Весна', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { ...plan, 'Лектор': 2, 'Семинарист': 1 } },
+      { id: 'autumn-2027-math', directionIds: ['mathematics'], name: 'Прикладная статистика', year: '2027', semester: 'Осень', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 2, lectures: 2, seminars: 1, plan: { ...plan, 'Лектор': 1 } },
     ],
     people: [
       { ...emptyPerson, id: 'artem-vetrov', name: 'Ветров Артём Павлович', employeeId: 'staff-1', status: 'Оформлен', coordinatorId: 'staff-3', online: true, offline: true, questionnaire: 'Заполнена', notes: 'Готов вести лекции и участвовать в разработке программы курса.', startDate: '2026-09-10', pairs: '10', schedule: 'На уточнении', email: 'artem.vetrov@example.com', telegram: '@artem_demo', jiraUrl: 'https://example.com/tasks/demo-101', passUrl: 'https://example.com/passes/demo-101', contactsNew: false },
@@ -44,6 +46,8 @@ export function createSeed(): Database {
       { id: 'a5', courseId: 'financial-math', personId: 'alina-rodnikova', role: 'Ассистент' },
       { id: 'a6', courseId: 'databases', personId: 'timofey-ozersky', role: 'Лид курса' },
       { id: 'a7', courseId: 'management', personId: 'marina-lugovaya', role: 'Автор курса' },
+      { id: 'a8', courseId: 'spring-2027-math', personId: 'artem-vetrov', role: 'Лектор', positionType: 'Оформлен' },
+      { id: 'a9', courseId: 'autumn-2027-math', personId: 'artem-vetrov', role: 'Лектор', positionType: 'Переоформление (ДС)' },
     ],
   };
 }

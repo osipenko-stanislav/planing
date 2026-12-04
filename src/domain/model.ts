@@ -34,7 +34,7 @@ export const personSchema = z.object({
   email: optionalEmail, universityEmail: optionalEmail,
 }).superRefine((v, ctx) => {
   if (isEmployee(v.status) && !v.employeeId) ctx.addIssue({ code: 'custom', path: ['employeeId'], message: 'Выбери сотрудника' });
-  if (v.positionType !== 'Оформлен' && !v.jiraUrl && !v.tworkUrl) ctx.addIssue({ code: 'custom', path: ['jiraUrl'], message: 'Укажи Jira-таску или ссылку из Т-ворк' });
+  if (v.positionType !== 'Оформлен' && !v.jiraUrl && !v.tworkUrl) ctx.addIssue({ code: 'custom', path: ['jiraUrl'], message: 'Укажи Jira-таску или ссылку из T-work' });
   if (v.positionType !== 'Оформлен' && !v.candyUrl) ctx.addIssue({ code: 'custom', path: ['candyUrl'], message: 'Укажи карточку кандидата в Candy' });
 });
 export type PersonFields = z.infer<typeof personSchema>;

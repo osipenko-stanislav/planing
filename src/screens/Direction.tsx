@@ -4,7 +4,7 @@ import { CourseTable, StaffingCard, Filters, useCourseFilters } from '../compone
 import { NotFound } from './NotFound';
 import { usePrototypeVersion } from '../lib/version';
 export function Direction() {
-  const { id } = useParams(); const { db } = useRepository(); const version = usePrototypeVersion(); const filters = useCourseFilters(version === 'base');
+  const { id } = useParams(); const { db } = useRepository(); const version = usePrototypeVersion(); const filters = useCourseFilters(true);
   const direction = db.directions.find(d => d.id === id);
   if (!direction) return <NotFound/>;
   const courses = filters.courses.filter(c => c.directionIds.includes(direction.id));

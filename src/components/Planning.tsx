@@ -47,7 +47,7 @@ export function useCourseFilters(defaults = false) {
 export function Filters({ filters, onAdd }: { filters: ReturnType<typeof useCourseFilters>; onAdd?: () => void }) {
   const { db } = useRepository(); const [searchOpen, setSearchOpen] = useState(Boolean(filters.params.get('q')));
   const configs: [string, string, (string | Option)[]][] = [
-    ['direction', 'Направление', db.directions.map(d => ({value:d.id,label:d.name}))], ['course','Курс',db.courses.map(c=>({value:c.id,label:c.name}))], ['positionType','Тип позиции',[...positionTypes]], ['role','Роль',[...roles]], ['year', 'Год', [...new Set(db.courses.map(c => c.year))].sort().reverse()],
+    ['direction', 'Направление', db.directions.map(d => ({value:d.id,label:d.name}))], ['course','Курс',db.courses.map(c=>({value:c.id,label:c.name}))], ['positionType','Тип позиции',[...positionTypes]], ['employmentType','Тип оформления',['ТД', 'ГПД']], ['role','Роль',[...roles]], ['year', 'Год', [...new Set(db.courses.map(c => c.year))].sort().reverse()],
     ['semester', 'Семестр', ['Осень', 'Весна']],
     ['level', 'Уровень', ['БАК', 'МАГ', 'ДПО']],
     ['recruitment', 'Статус набора', [{ value: 'hiring', label: 'Идет набор' }, { value: 'complete', label: 'Комплект' }]],

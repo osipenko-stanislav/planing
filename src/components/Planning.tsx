@@ -1,4 +1,4 @@
-import { Paginated } from './Pagination'; import { useState } from 'react';
+import { Paginated } from './Pagination'; import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useRepository } from '../data/repository';
 import { staffing, roles, positionTypes, type Course, isEmployee } from '../domain/model';
@@ -19,6 +19,11 @@ export function StaffingCard({ courseIds }: { courseIds: string[] }) {
 }
 export function useCourseFilters() {
   const [params, setParams] = useSearchParams(); const { db } = useRepository();
+  useEffect(() => {
+    if (params.get('year') || params.get('semester')) return;
+    const next = new URLSearchParams(params); next.set('year', '2027'); next.set('semester', 'Весна');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
   const set = (name: string, value: string | string[]) => { const next = new URLSearchParams(params); next.delete(name); for (const item of Array.isArray(value) ? value : [value]) if (item && item !== 'all') next.append(name, item); for (const key of [...next.keys()]) if (key === 'page' || key.startsWith('courses-') && !key.endsWith('Size')) next.delete(key); setParams(next, { replace: true }); };
   const courses = db.courses.filter(c => {
     const s = staffing(db, [c.id]);
@@ -38,7 +43,7 @@ export function Filters({ filters, onAdd }: { filters: ReturnType<typeof useCour
   const { db } = useRepository(); const [searchOpen, setSearchOpen] = useState(Boolean(filters.params.get('q')));
   const configs: [string, string, (string | Option)[]][] = [
     ['direction', 'Направление', db.directions.map(d => ({value:d.id,label:d.name}))], ['course','Курс',db.courses.map(c=>({value:c.id,label:c.name}))], ['positionType','Тип позиции',[...positionTypes]], ['role','Роль',[...roles]], ['year', 'Год', [...new Set(db.courses.map(c => c.year))].sort().reverse()],
-    ['semester', 'Семестр', ['Осень', 'Весна', 'Зима', 'Лето']],
+    ['semester', 'Семестр', ['Осень', 'Весна']],
     ['level', 'Уровень', ['БАК', 'МАГ', 'ДПО']],
     ['recruitment', 'Статус набора', [{ value: 'hiring', label: 'Идет набор' }, { value: 'complete', label: 'Комплект' }]],
     

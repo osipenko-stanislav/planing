@@ -7,7 +7,7 @@ export const roles = ['Лид курса', 'Автор курса', 'Лекто�
 export const questionnaireOptions = ['—', 'Направлена', 'Заполнена'] as const;
 export const scheduleOptions = ['Не заходили', 'На уточнении', 'Учтены'] as const;
 export const historyOptions = ['Новый', 'Сотрудничал на этом курсе', 'Сотрудничал в другой роли/на другом курсе'] as const;
-export const positionTypes = ['Переоформление','Самопоиск','Новый найм','Оформлен'] as const;
+export const positionTypes = ['Оформлен','Переоформление (ДС)','Новый найм (Иностранный гражданин)','Самопоиск','Новый найм'] as const;
 export const employmentTypes = ['ТД', 'ГПД'] as const;
 export const occupiesVacancy = (status: string) => !['Оформление удалено', 'Оформление отменено', 'Предотмена оформления'].includes(status);
 export const isEmployee = (status: string) => employeeStatuses.some(s => s === status);
@@ -20,6 +20,8 @@ export const personSchema = z.object({
   positionType: z.enum(positionTypes), employmentType: z.string(), masterId: z.string(),
   candyUrl: optionalUrl,
   jiraUrl: optionalUrl,
+  tworkUrl: optionalUrl,
+  employmentCondition: z.string(),
   passUrl: optionalUrl,
   coordinatorId: z.string(),
   online: z.boolean(), offline: z.boolean(),
@@ -31,7 +33,7 @@ export const personSchema = z.object({
   email: optionalEmail, universityEmail: optionalEmail,
 }).superRefine((v, ctx) => {
   if (isEmployee(v.status) && !v.employeeId) ctx.addIssue({ code: 'custom', path: ['employeeId'], message: 'Выбери сотрудника' });
-  if (v.positionType !== 'Оформлен' && !v.jiraUrl) ctx.addIssue({ code: 'custom', path: ['jiraUrl'], message: 'Укажи Jira-таску' });
+  if (v.positionType !== 'Оформлен' && !v.jiraUrl && !v.tworkUrl) ctx.addIssue({ code: 'custom', path: ['jiraUrl'], message: 'Укажи Jira-таску или ссылку из Т-ворк' });
   if (v.positionType !== 'Оформлен' && !v.candyUrl) ctx.addIssue({ code: 'custom', path: ['candyUrl'], message: 'Укажи карточку кандидата в Candy' });
 });
 export type PersonFields = z.infer<typeof personSchema>;
@@ -40,9 +42,9 @@ export type Role = typeof roles[number];
 export type DirectoryPerson = { id: string; name: string; email: string };
 export type Direction = { id: string; name: string; team: Record<string, string> };
 export type Course = { id: string; directionIds: string[]; name: string; year: string; semester: string; levels: string[]; intake: string; launch: string; groups: number; lectures: number; seminars: number; plan: Record<Role, number> };
-export type Assignment = { id: string; personId: string; courseId: string; role: Role };
+export type Assignment = { id: string; personId: string; courseId: string; role: Role; positionType?: typeof positionTypes[number] };
 export type Database = { version: 1; directions: Direction[]; courses: Course[]; people: Person[]; assignments: Assignment[]; directory: DirectoryPerson[] };
-export const emptyPerson: PersonFields = { name: '', employeeId: '', status: 'Создан', positionType: 'Новый найм', employmentType: '', masterId: '', candyUrl: '', jiraUrl: '', passUrl: '', coordinatorId: '', online: false, offline: false, questionnaire: '—', notes: '', startDate: '', pairs: '', schedule: 'Не заходили', history: 'Новый', comment: '', telegram: '', email: '', universityEmail: '' };
+export const emptyPerson: PersonFields = { name: '', employeeId: '', status: 'Создан', positionType: 'Новый найм', employmentType: '', masterId: '', candyUrl: '', jiraUrl: '', tworkUrl: '', employmentCondition: '', passUrl: '', coordinatorId: '', online: false, offline: false, questionnaire: '—', notes: '', startDate: '', pairs: '', schedule: 'Не заходили', history: 'Новый', comment: '', telegram: '', email: '', universityEmail: '' };
 export function staffing(db: Database, courseIds: string[]) {
   const assignments = db.assignments.filter(a => courseIds.includes(a.courseId));
   const employees = assignments.filter(a => isEmployee(db.people.find(p => p.id === a.personId)?.status || '')).length;

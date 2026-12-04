@@ -46,10 +46,12 @@ export type Course = { id: string; directionIds: string[]; name: string; year: s
 export type Assignment = { id: string; personId: string; courseId: string; role: Role; positionType?: typeof positionTypes[number] };
 export type Database = { version: 1; directions: Direction[]; courses: Course[]; people: Person[]; assignments: Assignment[]; directory: DirectoryPerson[] };
 export const emptyPerson: PersonFields = { name: '', employeeId: '', status: 'Создан', positionType: 'Новый найм', employmentType: '', masterId: '', candyUrl: '', jiraUrl: '', tworkUrl: '', employmentCondition: '', passUrl: '', coordinatorId: '', online: false, offline: false, questionnaire: '—', notes: '', startDate: '', pairs: '', schedule: 'Не заходили', history: 'Новый', comment: '', telegram: '', email: '', universityEmail: '' };
-export function staffing(db: Database, courseIds: string[]) {
-  const assignments = db.assignments.filter(a => courseIds.includes(a.courseId));
+export type StaffingFilters = { positionTypes?: string[]; employmentTypes?: string[]; roles?: string[] };
+export function staffing(db: Database, courseIds: string[], filters: StaffingFilters = {}) {
+  const assignments = db.assignments.filter(a => courseIds.includes(a.courseId) && (!filters.roles?.length || filters.roles.includes(a.role)) && (() => { const person = db.people.find(p => p.id === a.personId); return person && (!filters.positionTypes?.length || filters.positionTypes.includes(person.positionType)) && (!filters.employmentTypes?.length || filters.employmentTypes.includes(person.employmentType)); })());
   const employees = assignments.filter(a => isEmployee(db.people.find(p => p.id === a.personId)?.status || '')).length;
   const candidates = assignments.filter(a => { const status = db.people.find(p => p.id === a.personId)?.status || ''; return !isEmployee(status) && status !== 'Создан' && occupiesVacancy(status); }).length;
-  const plan = db.courses.filter(c => courseIds.includes(c.id)).reduce((n, c) => n + Object.values(c.plan).reduce((s, x) => s + x, 0), 0);
-  return { employees, candidates, plan, open: db.courses.filter(c => courseIds.includes(c.id)).reduce((total, course) => total + roles.reduce((sum, role) => sum + Math.max(0, course.plan[role] - assignments.filter(a => a.courseId === course.id && a.role === role && occupiesVacancy(db.people.find(p => p.id === a.personId)?.status || '') && db.people.find(p => p.id === a.personId)?.status !== 'Создан').length), 0), 0), percent: plan ? Math.round(employees / plan * 100) : 0 };
+  const plan = db.courses.filter(c => courseIds.includes(c.id)).reduce((n, c) => n + Object.values(c.plan).reduce((sum, x) => sum + x, 0), 0);
+  const open = db.courses.filter(c => courseIds.includes(c.id)).reduce((total, course) => total + roles.reduce((sum, role) => sum + Math.max(0, course.plan[role] - assignments.filter(a => a.courseId === course.id && a.role === role && occupiesVacancy(db.people.find(p => p.id === a.personId)?.status || '') && db.people.find(p => p.id === a.personId)?.status !== 'Создан').length), 0), 0);
+  return { employees, candidates, plan, open, percent: plan ? Math.round(employees / plan * 100) : 0 };
 }

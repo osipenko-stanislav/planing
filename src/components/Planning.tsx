@@ -1,4 +1,4 @@
-import { Paginated } from './Pagination'; import { useState } from 'react';
+import { Paginated } from './Pagination'; import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useRepository } from '../data/repository';
 import { staffing, roles, positionTypes, type Course, isEmployee } from '../domain/model';
@@ -17,8 +17,13 @@ export function StaffingCard({ courseIds }: { courseIds: string[] }) {
   const candidateAngle = s.plan ? Math.min(180, (s.employees + s.candidates) / s.plan * 180) : 0;
   return <section className="summary-card staffing-card" aria-label="Кадровые показатели"><div className="card-title"><Icon name="user"/>Вакансий закрыто</div><div className="staffing-bottom"><div className="gauge"><div className="gauge-ring" style={{ background: `conic-gradient(from 270deg, #00b884 0deg ${employeeAngle}deg, #ffb800 ${employeeAngle}deg ${candidateAngle}deg, #f4f4f5 ${candidateAngle}deg 180deg, transparent 180deg)` }}/><div className="gauge-caption"><strong>{s.percent}%</strong><span>из {s.plan} вакансий</span></div></div><div className="gauge-legend"><div><i className="dot green"/>Сотрудников <b>{s.employees}</b></div><div><i className="dot amber"/>Кандидатов <b>{s.candidates}</b></div><div><i className="dot"/>Вакансий открыто <b>{s.open}</b></div></div></div></section>;
 }
-export function useCourseFilters() {
+export function useCourseFilters(defaults = false) {
   const [params, setParams] = useSearchParams(); const { db } = useRepository();
+  useEffect(() => {
+    if (!defaults || params.get('year') || params.get('semester')) return;
+    const next = new URLSearchParams(params); next.set('year', '2027'); next.set('semester', 'Весна');
+    setParams(next, { replace: true });
+  }, [defaults, params, setParams]);
   const set = (name: string, value: string | string[]) => { const next = new URLSearchParams(params); next.delete(name); for (const item of Array.isArray(value) ? value : [value]) if (item && item !== 'all') next.append(name, item); for (const key of [...next.keys()]) if (key === 'page' || key.startsWith('courses-') && !key.endsWith('Size')) next.delete(key); setParams(next, { replace: true }); };
   const courses = db.courses.filter(c => {
     const s = staffing(db, [c.id]);

@@ -1,4 +1,4 @@
-import { Paginated } from './Pagination'; import { useEffect, useState } from 'react';
+import { Paginated } from './Pagination'; import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useRepository } from '../data/repository';
 import { staffing, roles, positionTypes, type Course, isEmployee } from '../domain/model';
@@ -19,8 +19,11 @@ export function StaffingCard({ courseIds }: { courseIds: string[] }) {
 }
 export function useCourseFilters(defaults = false) {
   const [params, setParams] = useSearchParams(); const { db } = useRepository();
+  const defaultsApplied = useRef(false);
   useEffect(() => {
-    if (!defaults || params.get('year') || params.get('semester')) return;
+    if (!defaults || defaultsApplied.current) return;
+    defaultsApplied.current = true;
+    if (params.get('year') || params.get('semester')) return;
     const next = new URLSearchParams(params); next.set('year', '2027'); next.set('semester', 'Весна');
     setParams(next, { replace: true });
   }, [defaults, params, setParams]);

@@ -7,6 +7,7 @@ export const roles = ['Лид курса', 'Автор курса', 'Лекто�
 export const questionnaireOptions = ['—', 'Направлена', 'Заполнена'] as const;
 export const scheduleOptions = ['Не заходили', 'На уточнении', 'Учтены'] as const;
 export const historyOptions = ['Новый', 'Сотрудничал на этом курсе', 'Сотрудничал в другой роли/на другом курсе'] as const;
+export const basePositionTypes = ['Переоформление','Самопоиск','Новый найм','Оформлен'] as const;
 export const positionTypes = ['Оформлен','Переоформление (ДС)','Новый найм (Иностранный гражданин)','Самопоиск','Новый найм'] as const;
 export const employmentTypes = ['ТД', 'ГПД'] as const;
 export const occupiesVacancy = (status: string) => !['Оформление удалено', 'Оформление отменено', 'Предотмена оформления'].includes(status);

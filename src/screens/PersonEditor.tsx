@@ -43,7 +43,11 @@ function EditorForm({ person, courseId, role }: { person?: Person; courseId: str
           ? cloneForCourse ? [...d.people, { ...data, id: personId, contactsNew: contactsChanged }] : d.people.map(item => item.id === person.id ? { ...item, ...data, contactsNew: item.contactsNew || contactsChanged } : item)
           : [...d.people, { ...data, id: personId, contactsNew: contactsChanged }];
         const nextAssignments = person
-          ? cloneForCourse ? d.assignments.map(assignment => assignment.courseId === courseId && assignment.personId === person.id ? { ...assignment, personId } : assignment) : d.assignments
+          ? d.assignments.map(assignment => {
+            if (assignment.personId !== person.id || (courseId && assignment.courseId !== courseId)) return assignment;
+            if (!courseId && linkedAssignments.length > 1 && data.positionType === person.positionType) return assignment;
+            return { ...assignment, personId, positionType: data.positionType as typeof positionTypes[number] };
+          })
           : [...d.assignments, { id: crypto.randomUUID(), personId, courseId, role: roles.includes(role as typeof roles[number]) ? role as typeof roles[number] : roles[0] }];
         return { ...d, people: nextPeople, assignments: nextAssignments };
       });

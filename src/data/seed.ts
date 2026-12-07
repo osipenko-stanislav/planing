@@ -1,53 +1,49 @@
-import { emptyPerson, type Database, type Role } from '../domain/model';
-const plan: Record<Role, number> = { 'Лид курса': 1, 'Автор курса': 0, 'Лектор': 0, 'Семинарист': 0, 'Ассистент': 0 };
-const demoCourses = (prefix: string, directionId: string, label: string) => Array.from({ length: 18 }, (_, index) => ({ id: `${prefix}-${index + 1}`, directionIds: [directionId], name: `Демо ${label} ${index + 1}`, year: index % 2 ? '2025' : '2026', semester: index % 2 ? 'Весна' : 'Осень', levels: [index % 3 ? 'БАК' : 'МАГ'], intake: '2026', launch: 'Новый', groups: 1, lectures: 1, seminars: 1, plan: { ...plan } }));
+import { emptyPerson, type Course, type Database, type Role } from '../domain/model';
+const basePlan: Record<Role, number> = { 'Лид курса': 1, 'Автор курса': 0, 'Лектор': 0, 'Семинарист': 0, 'Ассистент': 0 };
+const course = (value: Omit<Course, 'plan'> & { plan?: Partial<Record<Role, number>> }) => ({ ...value, plan: { ...basePlan, ...value.plan } });
 export function createSeed(): Database {
-  return {
-    version: 1,
-    directory: [
-      { id: 'staff-1', name: 'Ветров Артём Павлович', email: 'artem.vetrov@example.com' },
-      { id: 'staff-2', name: 'Луговая Марина Игоревна', email: 'marina.lugovaya@example.com' },
-      { id: 'staff-3', name: 'Озерский Тимофей Романович', email: 'timofey.ozersky@example.com' },
-      { id: 'staff-4', name: 'Рябинина Полина Андреевна', email: 'polina.ryabinina@example.com' },
-      { id: 'staff-5', name: 'Леснов Денис Олегович', email: 'denis.lesnov@example.com' },
-    ],
-    directions: [
-      { id: 'mathematics', name: 'Математика', team: { 'Лид направления': 'staff-1', 'HRBP': 'staff-2', 'Координатор ОП': 'staff-3', 'Рекрутер': 'staff-4', 'Менеджер ФК': 'staff-5' } },
-      { id: 'computer-science', name: 'Компьютерные науки', team: { 'Лид направления': 'staff-3', 'HRBP': 'staff-2', 'Координатор ОП': 'staff-4', 'Рекрутер': 'staff-5', 'Менеджер ФК': 'staff-1' } },
-      { id: 'business', name: 'Бизнес и управление', team: { 'Лид направления': 'staff-2', 'HRBP': 'staff-4', 'Координатор ОП': 'staff-1', 'Рекрутер': 'staff-5', 'Менеджер ФК': 'staff-3' } },
-    ],
-    courses: [
-      ...demoCourses('math-demo', 'mathematics', 'курс математики'),
-      ...demoCourses('cs-demo', 'computer-science', 'курс программирования'),
-      { id: 'business-math', directionIds: ['mathematics'], name: 'Бизнес математика', year: '2026', semester: 'Осень', levels: ['МАГ', 'БАК'], intake: '2025, 2026', launch: 'Новый', groups: 5, lectures: 8, seminars: 2, plan: { ...plan } },
-      { id: 'databases', directionIds: ['computer-science'], name: 'Базы данных', year: '2026', semester: 'Осень', levels: ['ДПО'], intake: '2026', launch: 'Повторный', groups: 3, lectures: 2, seminars: 2, plan: { ...plan, 'Лектор': 1 } },
-      { id: 'financial-math', directionIds: ['mathematics'], name: 'Финансовая математика', year: '2026', semester: 'Весна', levels: ['МАГ'], intake: '2024, 2025', launch: 'Новый', groups: 5, lectures: 8, seminars: 2, plan: { ...plan } },
-      { id: 'management', directionIds: ['business'], name: 'Финансовый и стратегический менеджмент в продуктовом управлении', year: '2025', semester: 'Осень', levels: ['ДПО'], intake: '2025', launch: 'Повторный', groups: 2, lectures: 2, seminars: 1, plan: { ...plan, 'Семинарист': 1 } },
-      { id: 'calculus', directionIds: ['mathematics'], name: 'Математический анализ', year: '2025', semester: 'Весна', levels: ['БАК'], intake: '2025', launch: 'Повторный', groups: 4, lectures: 4, seminars: 2, plan: { ...plan } },
-      { id: 'algorithms', directionIds: ['computer-science'], name: 'Алгоритмы и структуры данных', year: '2026', semester: 'Весна', levels: ['БАК'], intake: '2026', launch: 'Новый', groups: 4, lectures: 4, seminars: 2, plan: { ...plan } },
-      { id: 'product-analytics', directionIds: ['business'], name: 'Продуктовая аналитика', year: '2026', semester: 'Осень', levels: ['ДПО'], intake: '2026', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { ...plan, 'Лектор': 1 } },
-      { id: 'linear-algebra', directionIds: ['mathematics'], name: 'Линейная алгебра', year: '2025', semester: 'Осень', levels: ['БАК'], intake: '2025', launch: 'Повторный', groups: 6, lectures: 6, seminars: 3, plan: { ...plan } },
-      { id: 'web-development', directionIds: ['computer-science'], name: 'Современная веб-разработка', year: '2026', semester: 'Лето', levels: ['ДПО'], intake: '2026', launch: 'Новый', groups: 2, lectures: 2, seminars: 2, plan: { ...plan, 'Ассистент': 2 } },
-      { id: 'spring-2027-math', directionIds: ['mathematics'], name: 'Математическое моделирование', year: '2027', semester: 'Весна', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { ...plan, 'Лектор': 2, 'Семинарист': 1 } },
-      { id: 'autumn-2027-math', directionIds: ['mathematics'], name: 'Прикладная статистика', year: '2027', semester: 'Осень', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 2, lectures: 2, seminars: 1, plan: { ...plan, 'Лектор': 1 } },
-    ],
-    people: [
-      { ...emptyPerson, id: 'artem-vetrov', name: 'Ветров Артём Павлович', employeeId: 'staff-1', status: 'Оформлен', coordinatorId: 'staff-3', online: true, offline: true, questionnaire: 'Заполнена', notes: 'Готов вести лекции и участвовать в разработке программы курса.', startDate: '2026-09-10', pairs: '10', schedule: 'На уточнении', email: 'artem.vetrov@example.com', telegram: '@artem_demo', jiraUrl: 'https://example.com/tasks/demo-101', passUrl: 'https://example.com/passes/demo-101', contactsNew: false },
-      { ...emptyPerson, id: 'marina-lugovaya', name: 'Луговая Марина Игоревна', employeeId: 'staff-2', status: 'Оформлен', coordinatorId: 'staff-3', questionnaire: 'Направлена', pairs: '4', history: 'Сотрудничал на этом курсе', email: 'marina.lugovaya@example.com', contactsNew: false },
-      { ...emptyPerson, id: 'kirill-berestov', name: 'Берестов Кирилл Максимович', status: 'Трудоустройство', candyUrl: 'https://example.com/candidates/demo-103', coordinatorId: 'staff-4', telegram: '@kirill_demo', contactsNew: true },
-      { ...emptyPerson, id: 'alina-rodnikova', name: 'Родникова Алина Денисовна', status: 'Новый', contactsNew: false },
-      { ...emptyPerson, id: 'timofey-ozersky', name: 'Озерский Тимофей Романович', employeeId: 'staff-3', status: 'Оформлен', email: 'timofey.ozersky@example.com', contactsNew: false },
-    ],
-    assignments: [
-      { id: 'a1', courseId: 'business-math', personId: 'artem-vetrov', role: 'Лектор' },
-      { id: 'a2', courseId: 'business-math', personId: 'kirill-berestov', role: 'Семинарист' },
-      { id: 'a3', courseId: 'business-math', personId: 'marina-lugovaya', role: 'Лид курса' },
-      { id: 'a4', courseId: 'financial-math', personId: 'artem-vetrov', role: 'Лектор' },
-      { id: 'a5', courseId: 'financial-math', personId: 'alina-rodnikova', role: 'Ассистент' },
-      { id: 'a6', courseId: 'databases', personId: 'timofey-ozersky', role: 'Лид курса' },
-      { id: 'a7', courseId: 'management', personId: 'marina-lugovaya', role: 'Автор курса' },
-      { id: 'a8', courseId: 'spring-2027-math', personId: 'artem-vetrov', role: 'Лектор', positionType: 'Оформлен' },
-      { id: 'a9', courseId: 'autumn-2027-math', personId: 'artem-vetrov', role: 'Лектор', positionType: 'Переоформление (ДС)' },
-    ],
-  };
+  const directory = [
+    { id: 'staff-1', name: 'Ветров Артём Павлович', email: 'artem.vetrov@example.com', employmentType: 'ТД' as const },
+    { id: 'staff-2', name: 'Луговая Марина Игоревна', email: 'marina.lugovaya@example.com', employmentType: 'ГПД' as const },
+    { id: 'staff-3', name: 'Озерский Тимофей Романович', email: 'timofey.ozersky@example.com', employmentType: 'ТД' as const },
+    { id: 'staff-4', name: 'Рябинина Полина Андреевна', email: 'polina.ryabinina@example.com', employmentType: 'ГПД' as const },
+    { id: 'staff-5', name: 'Леснов Денис Олегович', email: 'denis.lesnov@example.com', employmentType: 'ТД' as const },
+  ];
+  const directions = [
+    { id: 'mathematics', name: 'Математика', team: { 'Лид направления': 'staff-1', HRBP: 'staff-2', 'Координатор ОП': 'staff-3', Рекрутер: 'staff-4', 'Менеджер ФК': 'staff-5' } },
+    { id: 'computer-science', name: 'Компьютерные науки', team: { 'Лид направления': 'staff-3', HRBP: 'staff-2', 'Координатор ОП': 'staff-4', Рекрутер: 'staff-5', 'Менеджер ФК': 'staff-1' } },
+    { id: 'business', name: 'Бизнес и управление', team: { 'Лид направления': 'staff-2', HRBP: 'staff-4', 'Координатор ОП': 'staff-1', Рекрутер: 'staff-5', 'Менеджер ФК': 'staff-3' } },
+  ];
+  const courses = [
+    course({ id: 'spring-2027-math', lmsId: 'LMS-2027-MATH-MODEL', directionIds: ['mathematics'], name: 'Математическое моделирование', year: '2027', semester: 'Весна', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { Лектор: 2, Семинарист: 1, Ассистент: 1 } }),
+    course({ id: 'spring-2027-calculus', lmsId: 'LMS-2027-MATH-CALC', directionIds: ['mathematics'], name: 'Вычислительная математика', year: '2027', semester: 'Весна', levels: ['БАК'], intake: '2027', launch: 'Повторный', groups: 4, lectures: 4, seminars: 2, plan: { 'Автор курса': 1, Лектор: 1, Семинарист: 1 } }),
+    course({ id: 'spring-2027-statistics', lmsId: 'LMS-2027-MATH-STAT', directionIds: ['mathematics'], name: 'Статистические методы в исследованиях', year: '2027', semester: 'Весна', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 2, lectures: 2, seminars: 1, plan: { Лектор: 1 } }),
+    course({ id: 'spring-2027-data', lmsId: 'LMS-2027-CS-DATA', directionIds: ['computer-science'], name: 'Инженерия данных', year: '2027', semester: 'Весна', levels: ['ДПО'], intake: '2027', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { Лектор: 2, Семинарист: 1, Ассистент: 1 } }),
+    course({ id: 'spring-2027-ai', lmsId: 'LMS-2027-CS-AI', directionIds: ['computer-science'], name: 'Машинное обучение для продуктов', year: '2027', semester: 'Весна', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 2, lectures: 2, seminars: 1, plan: { Лектор: 1, Семинарист: 1 } }),
+    course({ id: 'spring-2027-product', lmsId: 'LMS-2027-BIZ-PRODUCT', directionIds: ['business'], name: 'Продуктовая стратегия', year: '2027', semester: 'Весна', levels: ['ДПО'], intake: '2027', launch: 'Новый', groups: 3, lectures: 3, seminars: 2, plan: { "Автор курса": 1, Лектор: 1, Семинарист: 1 } }),
+    course({ id: 'autumn-2027-math', lmsId: 'LMS-2027-MATH-STAT-2', directionIds: ['mathematics'], name: 'Прикладная статистика', year: '2027', semester: 'Осень', levels: ['МАГ'], intake: '2027', launch: 'Новый', groups: 2, lectures: 2, seminars: 1, plan: { Лектор: 1 } }),
+    course({ id: 'financial-math', lmsId: 'LMS-2026-MATH-FIN', directionIds: ['mathematics'], name: 'Финансовая математика', year: '2026', semester: 'Весна', levels: ['МАГ'], intake: '2024, 2025', launch: 'Новый', groups: 5, lectures: 8, seminars: 2, plan: { Лектор: 1, Ассистент: 1 } }),
+    course({ id: 'business-math', lmsId: 'LMS-2026-BIZ-MATH', directionIds: ['mathematics'], name: 'Бизнес математика', year: '2026', semester: 'Осень', levels: ['МАГ', 'БАК'], intake: '2025, 2026', launch: 'Новый', groups: 5, lectures: 8, seminars: 2, plan: { Лектор: 1, Семинарист: 1 } }),
+    course({ id: 'databases', lmsId: 'LMS-2026-CS-DB', directionIds: ['computer-science'], name: 'Базы данных', year: '2026', semester: 'Осень', levels: ['ДПО'], intake: '2026', launch: 'Повторный', groups: 3, lectures: 2, seminars: 2, plan: { Лектор: 1 } }),
+    course({ id: 'management', lmsId: 'LMS-2025-BIZ-MGMT', directionIds: ['business'], name: 'Стратегический менеджмент', year: '2025', semester: 'Осень', levels: ['ДПО'], intake: '2025', launch: 'Повторный', groups: 2, lectures: 2, seminars: 1, plan: { "Автор курса": 1, Семинарист: 1 } }),
+  ];
+  const employee = (id: string, name: string, employmentType: 'ТД' | 'ГПД', positionType = 'Оформлен') => ({ ...emptyPerson, id, name, employeeId: id, status: 'Оформлен' as const, positionType, employmentType, email: `${id}@example.com`, telegram: `@${id}`, employmentCondition: 'Вознаграждение — 120 000 ₽ за семестр. Формат занятий — очный. График согласовывается с координатором.', contactsNew: false });
+  const candidate = (id: string, name: string, status: 'Новый' | 'Оффер принят' | 'Трудоустройство', positionType: 'Новый найм' | 'Самопоиск' | 'Переоформление') => ({ ...emptyPerson, id, name, status, positionType, candyUrl: 'https://candy.example/candidates/1', jiraUrl: 'https://jira.example/browse/DEMO-1', employmentType: 'ТД', startDate: '2026-12-01', employmentCondition: 'Вознаграждение — 120 000 ₽ за семестр. Две лекции в неделю.', contactsNew: false });
+  const empty = (id: string, role: Role) => ({ ...emptyPerson, id, positionType: role === 'Лид курса' ? 'Оформлен' : 'Новый найм', contactsNew: false });
+  const people = [
+    employee('artem-vetrov', 'Ветров Артём Павлович', 'ТД'), employee('marina-lugovaya', 'Луговая Марина Игоревна', 'ГПД'), employee('timofey-ozersky', 'Озерский Тимофей Романович', 'ТД'),
+    employee('pavel-sokolov', 'Соколов Павел Андреевич', 'ТД'), employee('elena-morozova', 'Морозова Елена Викторовна', 'ГПД'), employee('nikita-orlov', 'Орлов Никита Сергеевич', 'ТД'), employee('sofia-lebedeva', 'Лебедева София Ильинична', 'ГПД'), employee('denis-krylov', 'Крылов Денис Олегович', 'ТД'), employee('irina-volkova', 'Волкова Ирина Павловна', 'ГПД'), employee('roman-efremov', 'Ефремов Роман Игоревич', 'ТД'),
+    candidate('kirill-berestov', 'Берестов Кирилл Максимович', 'Трудоустройство', 'Новый найм'), candidate('alina-rodnikova', 'Родникова Алина Денисовна', 'Новый', 'Самопоиск'), candidate('viktor-kuzmin', 'Кузьмин Виктор Олегович', 'Оффер принят', 'Новый найм'), candidate('natalia-gromova', 'Громова Наталья Аркадьевна', 'Трудоустройство', 'Переоформление'), candidate('ilya-mironov', 'Миронов Илья Романович', 'Новый', 'Новый найм'), candidate('daria-baranova', 'Баранова Дарья Максимовна', 'Оффер принят', 'Новый найм'), candidate('maksim-belov', 'Белов Максим Денисович', 'Трудоустройство', 'Переоформление'),
+    ...Array.from({ length: 6 }, (_, index) => empty(`vacancy-${index + 1}`, 'Ассистент')),
+  ];
+  const assignments = [
+    { id: 'a1', courseId: 'spring-2027-math', personId: 'artem-vetrov', role: 'Лектор', positionType: 'Оформлен' }, { id: 'a2', courseId: 'spring-2027-math', personId: 'timofey-ozersky', role: 'Лид курса', positionType: 'Оформлен' }, { id: 'a3', courseId: 'spring-2027-math', personId: 'marina-lugovaya', role: 'Лектор', positionType: 'Оформлен' }, { id: 'a4', courseId: 'spring-2027-math', personId: 'kirill-berestov', role: 'Семинарист', positionType: 'Новый найм' }, { id: 'a5', courseId: 'spring-2027-math', personId: 'alina-rodnikova', role: 'Ассистент', positionType: 'Самопоиск' },
+    { id: 'a6', courseId: 'spring-2027-calculus', personId: 'vacancy-2', role: 'Лид курса', positionType: 'Оформлен' }, { id: 'a7', courseId: 'spring-2027-calculus', personId: 'elena-morozova', role: 'Автор курса', positionType: 'Оформлен' }, { id: 'a8', courseId: 'spring-2027-calculus', personId: 'viktor-kuzmin', role: 'Лектор', positionType: 'Новый найм' }, { id: 'a9', courseId: 'spring-2027-calculus', personId: 'vacancy-1', role: 'Семинарист', positionType: 'Новый найм' },
+    { id: 'a10', courseId: 'spring-2027-statistics', personId: 'nikita-orlov', role: 'Лид курса', positionType: 'Оформлен' }, { id: 'a11', courseId: 'spring-2027-statistics', personId: 'pavel-sokolov', role: 'Лектор', positionType: 'Оформлен' },
+    { id: 'a12', courseId: 'spring-2027-data', personId: 'sofia-lebedeva', role: 'Лид курса', positionType: 'Оформлен' }, { id: 'a13', courseId: 'spring-2027-data', personId: 'denis-krylov', role: 'Лектор', positionType: 'Оформлен' }, { id: 'a14', courseId: 'spring-2027-data', personId: 'natalia-gromova', role: 'Лектор', positionType: 'Переоформление' }, { id: 'a15', courseId: 'spring-2027-data', personId: 'ilya-mironov', role: 'Семинарист', positionType: 'Новый найм' }, { id: 'a16', courseId: 'spring-2027-data', personId: 'vacancy-3', role: 'Ассистент', positionType: 'Новый найм' },
+    { id: 'a17', courseId: 'spring-2027-ai', personId: 'irina-volkova', role: 'Лид курса', positionType: 'Оформлен' }, { id: 'a18', courseId: 'spring-2027-ai', personId: 'daria-baranova', role: 'Лектор', positionType: 'Новый найм' }, { id: 'a19', courseId: 'spring-2027-ai', personId: 'vacancy-4', role: 'Семинарист', positionType: 'Новый найм' },
+    { id: 'a20', courseId: 'spring-2027-product', personId: 'roman-efremov', role: 'Лид курса', positionType: 'Оформлен' }, { id: 'a21', courseId: 'spring-2027-product', personId: 'maksim-belov', role: 'Автор курса', positionType: 'Переоформление' }, { id: 'a22', courseId: 'spring-2027-product', personId: 'vacancy-5', role: 'Лектор', positionType: 'Новый найм' }, { id: 'a23', courseId: 'spring-2027-product', personId: 'vacancy-6', role: 'Семинарист', positionType: 'Новый найм' },
+    { id: 'a24', courseId: 'management', personId: 'marina-lugovaya', role: 'Автор курса', positionType: 'Оформлен' }, { id: 'a25', courseId: 'autumn-2027-math', personId: 'artem-vetrov', role: 'Лектор', positionType: 'Переоформление (ДС)' },
+  ];
+  return { version: 1, directory, directions, courses, people, assignments: assignments as Database['assignments'] } ;
 }

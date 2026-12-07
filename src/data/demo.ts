@@ -13,5 +13,5 @@ export function jiraTask(url: string) {
   const number = Number(url.split('-').at(-1));
   if (!Number.isInteger(number) || number < 1 || number > 20) return;
   const status = number === 1 ? 'Оффер принят' : number === 2 ? 'Подписание' : number === 3 ? 'Оформлен' : hireStatuses[number - 3];
-  return { status, startDate: '2026-12-01', employmentType: number % 2 ? 'ТД' : 'ГПД' };
+  return { status, startDate: '2026-12-01', employmentType: number % 2 ? 'ТД' : 'ГПД', employmentCondition: 'Вознаграждение — 120 000 ₽ за семестр. Две лекции в неделю. Формат занятий — очный. График согласовывается с координатором.' };
 }

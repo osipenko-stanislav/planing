@@ -8,7 +8,7 @@ import { CourseTable, StaffingCard, Filters, useCourseFilters } from '../compone
 import { NotFound } from './NotFound';
 import { usePrototypeVersion } from '../lib/version';
 export function Direction() {
-  const { id } = useParams(); const { db, update } = useRepository(); const version = usePrototypeVersion(); const filters = useCourseFilters(true);
+  const { id } = useParams(); const { db, update } = useRepository(); const filters = useCourseFilters(true);
   const direction = db.directions.find(d => d.id === id);
   if (!direction) return <NotFound/>;
   const courses = filters.courses.filter(c => c.directionIds.includes(direction.id)); const [courseQuery, setCourseQuery] = useState(''); const visibleCourses = courses.filter(course => course.name.toLowerCase().includes(courseQuery.toLowerCase())); const [editingTeam, setEditingTeam] = useState(false); const [team, setTeam] = useState(direction.team);

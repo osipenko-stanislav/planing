@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, createHashRouter, RouterProvider } from 'react-router-dom';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/inter/wght.css';
 import './styles.css';
 import { RepositoryProvider } from './data/repository';
 import { FeedbackProvider } from './components/Feedback';

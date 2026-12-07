@@ -2,10 +2,10 @@ import { test, expect } from "@playwright/test";
 test.use({ channel: "chrome" });
 test("team positions synchronize demo data and preserve manual contacts", async ({ page }) => {
   await page.goto("/courses/financial-math/edit");
-  await page.getByLabel("Лид курса", { exact: true }).fill("2");
+  await page.getByLabel("Автор курса", { exact: true }).fill("1");
   await page.getByRole("button", { name: "Сохранить", exact: true }).click();
-  await page.getByRole("link", { name: "Кандидат не указан", exact: true }).first().click();
-  await page.getByRole("link", { name: "Редактировать данные" }).click();
+  await expect(page).toHaveURL(/\/courses\/financial-math$/);
+  await page.getByRole("link", { name: "Заполнить вакансию: Автор курса, 1", exact: true }).click();
   const candy = page.getByLabel("Карточка кандидата в Candy *", { exact: true });
   await candy.fill("https://candy.example/missing");
   await page.getByLabel("Jira-таска по кандидату", { exact: true }).focus();

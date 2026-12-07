@@ -5,11 +5,11 @@ test.use({ channel: 'chrome' }); test('navigation, validation, persistence and s
   await expect(page.getByRole('heading', { name: 'Кадровое планирование' })).toBeVisible();
   await page.goto('/directions/mathematics');
   await expect(page).toHaveURL(/directions\/mathematics/);
-  await page.getByRole('link', { name: 'Бизнес математика', exact: true }).click();
-  await expect(page).toHaveURL(/courses\/business-math/);
+  await page.locator('#main').getByRole('link', { name: 'Математическое моделирование', exact: true }).click();
+  await expect(page).toHaveURL(/courses\/spring-2027-math/);
   await page.getByRole('link', { name: /Ветров Артём Павлович/ }).click();
   await page.getByRole('link', { name: 'Редактировать данные' }).click();
-  await page.getByLabel('Тип позиции',{exact:true}).click(); await page.getByRole('option',{name:'Оформлен',exact:true}).click(); await page.getByLabel('Личная почта', { exact: true }).fill('invalid');
+  await page.getByLabel('Тип оформления',{exact:true}).click(); await page.getByRole('option',{name:'Оформлен',exact:true}).click(); await page.getByLabel('Личная почта', { exact: true }).fill('invalid');
   await page.getByLabel('Количество пар в неделю').fill('-1');
   await page.getByLabel('Заметки', { exact: true }).fill('Изменения для проверки сохранения');
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
@@ -21,26 +21,26 @@ test.use({ channel: 'chrome' }); test('navigation, validation, persistence and s
   await expect(page.getByText('Введи почту в формате name@example.com')).toHaveCount(0);
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Изменения сохранены' })).toBeVisible();
-  await expect(page).toHaveURL(/people\/artem-vetrov\?course=business-math$/);
+  await expect(page).toHaveURL(/people\/[^/]+\?course=spring-2027-math$/);
   await page.reload();
   await expect(page.getByText('Изменения для проверки сохранения')).toBeVisible();
   await page.getByRole('tab', { name: /Контакты/ }).click();
   await expect(page.getByRole('link', { name: 'changed@example.com' })).toBeVisible();
   await page.getByRole('button', { name: 'Взять в работу' }).click();
   await expect(page.getByRole('tab', { name: /Контакты/ })).not.toContainText('Новый');
-  await page.getByRole('link', { name: 'Финансовая математика', exact: true }).click();
+  await page.locator('#main').getByRole('link', { name: 'Математическое моделирование', exact: true }).click();
   await page.getByRole('link', { name: /Ветров Артём Павлович/ }).click();
   await expect(page.getByText('Изменения для проверки сохранения')).toBeVisible();
   await page.goto('/directions/mathematics');
   await expect(page.getByRole('heading', { name: 'Математика' })).toBeVisible();
   const counts = await page.evaluate(() => { const db = JSON.parse(localStorage.getItem('cu-staff-planning:v1')!); return { people: db.people.length, assignments: db.assignments.length }; });
-  expect(counts).toEqual({ people: 5, assignments: 7 }); expect(errors).toEqual([]);
+  expect(counts).toEqual({ people: 6, assignments: 10 }); expect(errors).toEqual([]);
 });
 test('required links and unsaved changes', async ({page}) => {
- await page.goto('/people/new?course=business-math');
+ await page.goto('/people/new?course=spring-2027-math');
  await page.getByRole('button',{name:'Сохранить',exact:true}).click();
- await expect(page.getByText('Укажи Jira-таску',{exact:true})).toBeVisible();
- await expect(page.getByText('Укажи карточку кандидата в Candy',{exact:true})).toBeVisible();
+ await expect(page.getByText(/Укажи Jira-таску/)).toBeVisible();
+ await expect(page.getByText(/Укажи карточку кандидата в Candy/)).toBeVisible();
  await page.getByLabel('Заметки',{exact:true}).fill('Несохранённые данные');
  await page.getByRole('button',{name:'Отмена',exact:true}).click();
  await page.getByRole('button',{name:'Продолжить редактирование'}).click();
@@ -61,7 +61,7 @@ test('responsive screens, assets, keyboard and screenshots', async ({ page }) =>
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   for (const width of [1440, 1280, 1024, 768]) {
     await page.setViewportSize({ width, height: 1000 });
-    for (const [name, path] of [['home', '/'], ['course', '/courses/business-math'], ['person', '/people/artem-vetrov?course=business-math'], ['form', '/people/artem-vetrov/edit?course=business-math']]) {
+    for (const [name, path] of [['home', '/'], ['course', '/courses/spring-2027-math'], ['person', '/people/artem-vetrov?course=spring-2027-math'], ['form', '/people/artem-vetrov/edit?course=spring-2027-math']]) {
       await page.goto(path); await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('h1')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -70,10 +70,10 @@ test('responsive screens, assets, keyboard and screenshots', async ({ page }) =>
     }
   }
   await page.goto('/people/artem-vetrov/edit');
-  await page.getByLabel('Тип позиции', { exact: true }).focus();
+  await page.getByLabel('Тип оформления', { exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('listbox')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByLabel('Тип позиции', { exact: true })).toBeFocused();
+  await expect(page.getByLabel('Тип оформления', { exact: true })).toBeFocused();
   expect(errors).toEqual([]);
 });

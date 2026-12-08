@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T07:12:53.671Z",
+        "reason": "Existing project typeface retained under the visual QA brief requiring preservation of the visual language"
+      }
+    ]
+  }
+}

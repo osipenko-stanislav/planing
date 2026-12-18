@@ -1,8 +1,11 @@
 node_modules/
 dist/
 .npm-cache/
-test-results/
+/test-results/
 playwright-report/
 
 .playwright-browsers/
 *.tsbuildinfo
+.DS_Store
+.impeccable/hook.cache.json
+/audit/*.zip

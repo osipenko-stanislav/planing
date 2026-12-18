@@ -51,17 +51,17 @@
 /* Shared staffing components, aligned with the course design. */
 .topbar{height:64px;border-bottom:0;padding:12px 48px;align-items:flex-start}.topbar-actions{gap:4px}.topbar-actions>.avatar{margin-left:8px}.topbar-breadcrumbs{padding:8px 0}.page{padding-top:48px}.course-heading{min-height:44px}.toolbar{margin-bottom:0}.overview-filters .toolbar{margin-bottom:12px}.course-dashboard{width:calc(100% - 8px);grid-template-columns:minmax(0,727fr) minmax(0,529fr)}
 .summary-card{height:256px}.card-title,.structure-card .card-title{padding:16px;min-height:56px;height:56px}.staffing-bottom{height:200px}.gauge-legend{font-size:14px;line-height:20px;width:176px;min-width:176px!important;padding-bottom:16px}.gauge-legend>div{gap:8px}.gauge-legend b{margin-left:auto}.dashboard-row .staffing-bottom{padding-right:24px}.structure-value{margin:24px 16px 16px;padding-top:0}.structure-bottom{padding-top:16px;gap:0}.structure-bottom span{white-space:nowrap}.recruitment-badge{display:inline-flex;align-items:center;gap:8px;height:24px;padding:2px 8px 2px 4px;border-radius:8px;background:#f4f4f5;color:var(--text-primary);font-size:14px;line-height:20px;white-space:nowrap}.recruitment-badge i{width:8px;height:8px;border-radius:50%;background:#8a8e93;margin:0 4px}
-.hire-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;white-space:nowrap;color:var(--text-primary)}.hire-status i{width:8px;height:8px;border-radius:50%;background:#ffb800;flex:none}.hire-employee i{background:#00b884}.hire-cancelled i{background:#f04438}.role-indicator,.role-indicator .icon{display:block;width:18px;height:18px}.person-link{gap:8px;min-width:0}.person-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.person-link .badge{flex:none}.badge-purple{background:#d9d2ff;color:#4835a8}.team-toolbar{margin:16px 0 0}.team-table{table-layout:fixed;min-width:900px}.team-position{width:58.1761%}.team-metric{width:12.6834%}.team-actions{width:3.7736%}.team-table th,.team-table td{padding:12px 8px}.team-table th:first-child{width:auto;padding-left:12px}.team-table tbody td{border-bottom:0}.role-group{border-bottom:1px solid var(--border)}.team-table .role-row td:first-child{padding-left:8px}.role-row button{gap:8px}.role-toggle{border:0;background:transparent;padding:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center}.role-toggle img{width:16px;height:16px}.team-table .person-row td{padding:0 0 0 40px;height:48px}.team-person-grid{display:grid;grid-template-columns:320px 200px minmax(0,1fr);align-items:center;min-height:48px}.team-person-grid .person-link{width:310px}.team-person-grid .hire-status,.team-person-grid .start-date{margin-left:8px}.start-date{display:inline-flex;align-items:center;gap:2px;justify-self:start;padding:1px 6px 1px 4px;border-radius:4px;background:#ecfdff;color:#0e7090;font-size:12px;line-height:18px}.vacancy-row td{height:56px;padding:4px 8px 12px 40px!important}.vacancy-content{display:flex;align-items:center;justify-content:space-between;min-height:40px}.vacancy-label{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}.vacancy-avatar{width:24px;height:24px;border-radius:50%;background:var(--pale);display:flex;align-items:center;justify-content:center}.vacancy-avatar .icon{width:16px;height:16px}.vacancy-content>.button{opacity:0}.vacancy-row:hover .button,.vacancy-row:focus-within .button{opacity:1}.course-edit-form{max-width:836px;margin-top:40px}.course-edit-form h2{font-size:20px;line-height:28px;margin:40px 0 24px}.role-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.role-plan-fields .field:first-child{grid-column:1/-1}
-@media(max-width:1279px){.course-dashboard{grid-template-columns:minmax(0,727fr) minmax(0,529fr)}.dashboard-row .summary-card{height:256px}.gauge-legend{min-width:140px!important;width:140px}.structure-bottom span{white-space:normal}.dashboard-row .staffing-bottom{gap:8px;justify-content:space-between}.dashboard-row .gauge{width:min(320px,60%)}}
+.hire-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;white-space:nowrap;color:var(--text-primary)}.hire-status i{width:8px;height:8px;border-radius:50%;background:#ffb800;flex:none}.hire-employee i{background:#00b884}.hire-cancelled i{background:#f04438}.role-indicator,.role-indicator .icon{display:block;width:18px;height:18px}.person-link{gap:8px;min-width:0}.person-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.person-link .badge{flex:none}.badge-purple{background:#d9d2ff;color:#4835a8}.team-toolbar{margin:16px 0 0}.team-table{table-layout:fixed;min-width:900px}.team-position{width:58.1761%}.team-metric{width:12.6834%}.team-actions{width:3.7736%}.team-table th,.team-table td{padding:12px 8px}.team-table th:first-child{width:auto;padding-left:12px}.team-table tbody td{border-bottom:0}.role-group{border-bottom:1px solid var(--border)}.team-table .role-row td:first-child{padding-left:8px}.role-row button{gap:8px}.role-toggle{border:0;background:transparent;padding:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center}.role-toggle img{width:16px;height:16px}.team-table .person-row td{padding:0 0 0 40px;height:48px}.start-date{display:inline-flex;align-items:center;gap:2px;justify-self:start;padding:1px 6px 1px 4px;border-radius:4px;background:#ecfdff;color:#0e7090;font-size:12px;line-height:18px}.vacancy-row td{height:48px}.vacancy-label{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}.vacancy-avatar{width:24px;height:24px;border-radius:50%;background:var(--pale);display:flex;align-items:center;justify-content:center}.vacancy-avatar .icon{width:16px;height:16px}.vacancy-row:hover .button,.vacancy-row:focus-within .button{opacity:1}.course-edit-form{max-width:836px;margin-top:40px}.course-edit-form h2{font-size:20px;line-height:28px;margin:40px 0 24px}.role-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.role-plan-fields .field:first-child{grid-column:1/-1}
+@media(max-width:1279px){.course-dashboard{grid-template-columns:minmax(0,727fr) minmax(0,529fr)}.dashboard-row .summary-card{height:256px}.gauge-legend{min-width:140px!important;width:176px}.structure-bottom span{white-space:normal}.dashboard-row .staffing-bottom{gap:8px;justify-content:space-between}.dashboard-row .gauge{width:320px}}
 @media(max-width:900px){.course-dashboard{width:100%;grid-template-columns:1fr}.topbar{padding-left:24px;padding-right:24px;height:auto;min-height:64px}.page{padding-top:32px}.dashboard-row .gauge{width:320px}.gauge-legend{width:176px;min-width:176px!important}}
-@media(max-width:767px){.topbar{padding-left:16px;padding-right:16px;gap:8px}.topbar-actions{gap:0}.topbar-actions .button{width:32px;min-width:32px}.topbar-actions>.avatar{width:32px!important;height:32px!important;margin-left:4px}.breadcrumbs{font-size:12px;gap:4px}.page{padding-top:24px}.course-heading{flex-wrap:wrap}.course-heading h1{max-width:100%}.gauge-legend{min-width:0!important;width:auto;font-size:12px}.role-plan-fields{grid-template-columns:1fr}.vacancy-content>.button{opacity:1}}
+@media(max-width:767px){.topbar{padding-left:16px;padding-right:16px;gap:8px}.topbar-actions{gap:0}.topbar-actions .button{width:32px;min-width:32px}.topbar-actions>.avatar{width:32px!important;height:32px!important;margin-left:4px}.breadcrumbs{font-size:12px;gap:4px}.page{padding-top:24px}.course-heading{flex-wrap:wrap}.course-heading h1{max-width:100%}.gauge-legend{min-width:0!important;width:auto;font-size:12px}.role-plan-fields{grid-template-columns:1fr}}
 
 .tabs{height:48px;margin-bottom:16px}.vacancy-avatar .icon{filter:brightness(0);opacity:.6}.topbar-actions>img.avatar{object-fit:cover}.team-table .person-link .avatar{font-size:10px}.team-table .vacancy-row:hover{background:#fafafa}
 @media(max-width:767px){.dashboard-row .staffing-card{height:auto}.dashboard-row .staffing-bottom{height:auto;flex-direction:column;align-items:center;padding:24px 12px 16px!important;gap:16px!important}.dashboard-row .gauge{flex:none}.dashboard-row .gauge-legend{width:100%;padding:0 8px;min-width:0!important;font-size:14px;gap:8px}.dashboard-row .structure-card{height:auto;min-height:256px;padding-bottom:16px}.structure-bottom span{font-size:12px}.team-table{min-width:1100px}}
 
 /* Reserve the shared semester label above the season field. */
 .table-pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:8px 0}.table-pagination nav,.pager-item,.pager-size{display:flex;align-items:center;gap:4px}.table-pagination button,.pager-gap{min-width:32px;height:32px;border:0;border-radius:8px;background:transparent;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}.table-pagination button img{width:18px;height:18px}.table-pagination button:hover:not(:disabled){background:var(--pale)}.table-pagination button[aria-current=page]{background:var(--accent);color:white}.pager-size{white-space:nowrap}.pager-size select{border:0;background:transparent;color:var(--link);padding:4px;cursor:pointer}.direction-group>.table-pagination{padding-left:40px}.table-pagination button:disabled{opacity:.45}@media(max-width:767px){.table-pagination{flex-wrap:wrap}.pager-size{font-size:12px}.direction-group>.table-pagination{padding-left:0}}
-.direction-page .filter-control:nth-child(n+6),.direction-page .filter-control:first-child{display:none}.direction-page .dashboard-row{margin-top:24px;grid-template-columns:minmax(548px,564fr) minmax(0,700fr)}.direction-courses table{table-layout:fixed;min-width:1154px}.direction-courses .course-name{min-width:0}.direction-courses th:nth-child(1){width:264px}.direction-courses th:nth-child(2){width:240px}.direction-courses th:nth-child(3){width:80px}.direction-courses th:nth-child(4){width:100px}.direction-courses th:nth-child(5){width:90px}.direction-courses th:nth-child(6){width:140px}.direction-courses th:nth-last-child(-n+3){width:80px}.home-page .overview-filters .toolbar{margin-top:0}.home-page h1{margin-bottom:16px}
+.direction-page .filter-control:nth-child(n+6),.direction-page .filter-control:first-child{display:none}.direction-page .dashboard-row{margin-top:24px;grid-template-columns:minmax(548px,564fr) minmax(0,700fr)}.direction-courses table{table-layout:fixed;min-width:1100px}.direction-courses .course-name{min-width:0}.direction-courses th:nth-child(1){width:230px}.direction-courses th:nth-child(2){width:220px}.direction-courses th:nth-child(3){width:88px}.direction-courses th:nth-child(4){width:100px}.direction-courses th:nth-child(5){width:90px}.direction-courses th:nth-child(6){width:140px}.direction-courses th:nth-last-child(-n+3){width:80px}.home-page .overview-filters .toolbar{margin-top:0}.home-page h1{margin-bottom:16px}
 .home-dashboard{grid-template-columns:minmax(0,624px);margin-top:24px}.direction-group .course-name{padding-left:40px}.direction-row{border-radius:8px;padding-left:12px}.demo-help{color:var(--text-secondary);background:var(--pale);border-radius:8px;padding:12px;margin-bottom:24px;overflow-wrap:anywhere}.course-dashboard{grid-template-columns:minmax(0,727px)}.page>.dashboard-row{margin-top:24px}
 .semester-row .field-no-label{padding-top:24px}
 @media(max-width:767px){.semester-row .field-no-label{padding-top:0}}
@@ -76,16 +76,69 @@
 .page-heading h1{max-width:none;white-space:nowrap}
 @media(max-width:360px){.page-heading h1{font-size:26px}}
 .topbar-actions .button-small{min-height:36px;padding:7px 12px}
-.card-title-button,.gauge-button{border:0;background:transparent;color:inherit;text-align:left}.card-title-button{width:100%;cursor:pointer}.gauge-button{padding:0}.gauge-legend button{display:flex;gap:8px;align-items:center;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0}.staffing-detail-row{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--border)}.staffing-detail-row .muted{grid-column:2}.course-lms-id{font-size:12px;margin-top:4px}
+.card-title-button{border:0;background:transparent;color:inherit;text-align:left}.card-title-button{width:100%;cursor:pointer}.gauge-legend button{display:flex;gap:8px;align-items:center;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0}.staffing-detail-row{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--border)}.staffing-detail-row .muted{grid-column:2}.course-lms-id{font-size:12px;margin-top:4px}
 .team-edit-form{display:flex;flex-direction:column;gap:4px}.product-team .card-title{justify-content:space-between}.employment-tabs{margin-top:0}.employment-tabs>button{padding-top:8px}
 .filter-options{width:min(360px,calc(100vw - 40px));min-width:0;max-width:none;overflow-x:hidden}.filter-option{white-space:normal;align-items:flex-start;overflow-wrap:anywhere}.filter-option-check{margin-top:2px}.filter-search{width:calc(100% - 16px);height:34px;margin:2px 8px 8px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:#fff}.filter-empty{padding:10px 12px;color:var(--text-secondary)}
 .detail-kind-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.detail-kind-tabs button{border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:#fff;color:var(--text-secondary)}.detail-kind-tabs button[aria-pressed=true]{background:var(--pale);color:var(--text-primary);border-color:var(--text-primary)}
 .direction-search{display:block;max-width:360px;margin:20px 0 12px}.direction-search input{width:100%;height:40px;border:1px solid var(--border);border-radius:8px;padding:8px 12px}.direction-search input:focus{border-color:var(--text-primary);outline:2px solid var(--link);outline-offset:1px}
-.gauge-sector{position:absolute;z-index:2;border:0;background:transparent;padding:0;cursor:pointer}.gauge-sector-employees{inset:0 50% 50% 0}.gauge-sector-candidates{inset:0 0 50% 50%}.gauge-sector-open{inset:50% 0 0}
-@media(max-width:900px){.team-table{min-width:0}.team-person-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.team-person-grid .person-link{width:auto}.team-table .person-row td{padding-left:12px}}
+
+@media(max-width:900px){.team-table{min-width:0}.team-table .person-row td{padding-left:12px}}
 @media(max-width:900px){html,body,#root,.app{max-width:100%;overflow-x:hidden}}
 
-.direction-toggle{width:40px;height:40px;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;padding:0}.direction-name{margin-left:4px}.team-person-grid.is-enhanced{grid-template-columns:46% repeat(5,minmax(0,10%)) 4%;width:100%}.team-person-grid.is-enhanced .person-link{width:auto}.team-person-grid.is-enhanced .person-edit{margin-left:0}
-.team-person-grid.is-enhanced .position-type,.team-person-grid.is-enhanced .employment-type{min-width:0;padding-right:8px;overflow-wrap:anywhere}.team-person-grid.is-enhanced .hire-status{white-space:normal}
-.course-heading>div:first-child{min-width:0}.course-heading h1{white-space:normal;overflow-wrap:anywhere}.course-heading>.recruitment-badge,.course-heading>.badge,.course-heading>.heading-action{flex:none}.team-table.is-enhanced{min-width:1280px}
-@media(max-width:900px){.direction-page .dashboard-row{grid-template-columns:1fr}}
+.direction-toggle{width:40px;height:40px;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;padding:0}.direction-name{margin-left:4px}
+
+.course-heading>div:first-child{min-width:0}.course-heading h1{white-space:normal;overflow-wrap:anywhere}.course-heading>.recruitment-badge,.course-heading>.badge,.course-heading>.heading-action{flex:none}
+@media(max-width:1210px){.direction-page .dashboard-row{grid-template-columns:1fr}}
+
+/* The same columns carry role totals and the individual positions below them. */
+.team-table.is-enhanced { min-width: 888px }
+.team-table.is-enhanced .team-position { width: 30% }
+.team-table.is-enhanced .team-metric:nth-child(2) { width: 22% }
+.team-table.is-enhanced .team-metric:nth-child(3) { width: 14% }
+.team-table.is-enhanced .team-metric:nth-child(n+4) { width: auto }
+.team-table .team-actions { width: 52px }
+.team-table .person-row td, .team-table .vacancy-row td { padding: 6px 8px; vertical-align: middle }
+.team-table :is(.person-row,.vacancy-row) td:first-child { padding-left: 36px }
+.team-table .person-link { width: 100%; min-width: 0 }
+.team-table .person-name, .team-table .hire-status { white-space: normal; overflow-wrap: anywhere }
+.team-table .select-trigger { width: 100%; min-width: 0; height: auto; min-height: 36px; padding: 6px 10px; white-space: normal; text-align: left }
+.team-table .select-trigger > span:first-child { white-space: normal; overflow-wrap: anywhere }
+.team-table .person-edit { margin: 0 }
+.gauge-overview { position: absolute; inset: 0; background: transparent; border: 0 }
+.gauge-legend > div { display: flex; align-items: center; text-align: left }
+.candidate-toolbar { justify-content: flex-start; flex-wrap: wrap; gap: 12px; margin: 24px 0 }
+.candidate-toolbar .search-input { max-width: 100%; width: 280px; height: 40px }
+.candidate-toolbar .filter-button { max-width: min(440px, 60vw) }
+.candidate-table { table-layout: fixed; min-width: 800px }
+.candidate-table :is(th,td) { width: auto; padding: 16px 12px; overflow-wrap: anywhere; white-space: normal; vertical-align: middle }
+.candidate-table .person-link { width: 100%; font-weight: 500; white-space: normal }
+.candidate-table th:first-child { width: 27% }
+.candidate-table th:last-child { width: 30% }
+.candidate-table td > div + div { margin-top: 4px }
+.candidate-courses { margin-top: 20px; min-width: 900px }
+.candidate-courses th:first-child,.candidate-courses th:last-child { width: 21% }
+.candidate-courses a { color: var(--link) }
+.details dd { overflow-wrap: anywhere; min-width: 0 }
+
+.team-table .vacancy-row .person-edit { opacity: 1 }
+.candidate-toolbar .filter-button > span:first-child { overflow: hidden; text-overflow: ellipsis }
+.candidate-table .person-link .avatar { flex: none }
+@media (hover: none) { .team-table .person-edit { opacity: 1 } }
+
+.person-heading > div, .breadcrumbs { min-width: 0 }
+.person-heading h1, .breadcrumbs, .dialog-content > p, .staffing-detail-row, .direction-courses td { overflow-wrap: anywhere }
+.topbar:has(.breadcrumbs) { height: auto; min-height: 64px }
+.direction-page .dashboard-row .product-team { height: auto }
+.direction-page .team-grid { row-gap: 12px; padding-bottom: 16px }
+.direction-page .team-member:nth-child(-n+2) { padding-bottom: 12px }
+.direction-page .product-team .card-title { padding-bottom: 16px }
+.direction-page .dashboard-row .staffing-card { height: auto; display: flex; flex-direction: column }
+.direction-page .staffing-bottom { margin-top: auto }
+@media (min-width: 768px) { .dashboard-row .staffing-bottom { height: 198px } }
+@media (max-width: 767px) {
+  .topbar-actions .button-small { width: auto }
+  .topbar { flex-wrap: wrap }
+  .dashboard-row .gauge { max-width: 100% }
+}
+.gauge-overview:focus-visible { outline-offset: -3px }
+.team-table .select-trigger { font-size: inherit }

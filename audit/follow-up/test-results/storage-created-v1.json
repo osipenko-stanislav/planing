@@ -1,0 +1,1420 @@
+{
+  "version": 1,
+  "directory": [
+    {
+      "id": "staff-1",
+      "name": "Ветров Артём Павлович",
+      "email": "artem.vetrov@example.com"
+    },
+    {
+      "id": "staff-2",
+      "name": "Луговая Марина Игоревна",
+      "email": "marina.lugovaya@example.com"
+    },
+    {
+      "id": "staff-3",
+      "name": "Озерский Тимофей Романович",
+      "email": "timofey.ozersky@example.com"
+    },
+    {
+      "id": "staff-4",
+      "name": "Рябинина Полина Андреевна",
+      "email": "polina.ryabinina@example.com"
+    },
+    {
+      "id": "staff-5",
+      "name": "Леснов Денис Олегович",
+      "email": "denis.lesnov@example.com"
+    }
+  ],
+  "directions": [
+    {
+      "id": "mathematics",
+      "name": "Математика",
+      "team": {
+        "Лид направления": "staff-1",
+        "HRBP": "staff-2",
+        "Координатор ОП": "staff-3",
+        "Рекрутер": "staff-4",
+        "Менеджер ФК": "staff-5"
+      }
+    },
+    {
+      "id": "computer-science",
+      "name": "Компьютерные науки",
+      "team": {
+        "Лид направления": "staff-3",
+        "HRBP": "staff-2",
+        "Координатор ОП": "staff-4",
+        "Рекрутер": "staff-5",
+        "Менеджер ФК": "staff-1"
+      }
+    },
+    {
+      "id": "business",
+      "name": "Бизнес и управление",
+      "team": {
+        "Лид направления": "staff-2",
+        "HRBP": "staff-4",
+        "Координатор ОП": "staff-1",
+        "Рекрутер": "staff-5",
+        "Менеджер ФК": "staff-3"
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "math-demo-1",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 1",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-2",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 2",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-3",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 3",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-4",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 4",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-5",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 5",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-6",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 6",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-7",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 7",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-8",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 8",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-9",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 9",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-10",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 10",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-11",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 11",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-12",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 12",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-13",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 13",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-14",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 14",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-15",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 15",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-16",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 16",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-17",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 17",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "math-demo-18",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Демо курс математики 18",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-1",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 1",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-2",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 2",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-3",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 3",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-4",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 4",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-5",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 5",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-6",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 6",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-7",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 7",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-8",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 8",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-9",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 9",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-10",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 10",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-11",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 11",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-12",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 12",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-13",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 13",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-14",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 14",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-15",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 15",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-16",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 16",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-17",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 17",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "cs-demo-18",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Демо курс программирования 18",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 1,
+      "lectures": 1,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "business-math",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Бизнес математика",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "МАГ",
+        "БАК"
+      ],
+      "intake": "2025, 2026",
+      "launch": "Новый",
+      "groups": 5,
+      "lectures": 8,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "databases",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Базы данных",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "ДПО"
+      ],
+      "intake": "2026",
+      "launch": "Повторный",
+      "groups": 3,
+      "lectures": 2,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 1,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "financial-math",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Финансовая математика",
+      "year": "2026",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2024, 2025",
+      "launch": "Новый",
+      "groups": 5,
+      "lectures": 8,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "management",
+      "directionIds": [
+        "business"
+      ],
+      "name": "Финансовый и стратегический менеджмент в продуктовом управлении",
+      "year": "2025",
+      "semester": "Осень",
+      "levels": [
+        "ДПО"
+      ],
+      "intake": "2025",
+      "launch": "Повторный",
+      "groups": 2,
+      "lectures": 2,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 1,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "calculus",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Математический анализ",
+      "year": "2025",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2025",
+      "launch": "Повторный",
+      "groups": 4,
+      "lectures": 4,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "algorithms",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Алгоритмы и структуры данных",
+      "year": "2026",
+      "semester": "Весна",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 4,
+      "lectures": 4,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "product-analytics",
+      "directionIds": [
+        "business"
+      ],
+      "name": "Продуктовая аналитика",
+      "year": "2026",
+      "semester": "Осень",
+      "levels": [
+        "ДПО"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 3,
+      "lectures": 3,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 1,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "linear-algebra",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Линейная алгебра",
+      "year": "2025",
+      "semester": "Осень",
+      "levels": [
+        "БАК"
+      ],
+      "intake": "2025",
+      "launch": "Повторный",
+      "groups": 6,
+      "lectures": 6,
+      "seminars": 3,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "web-development",
+      "directionIds": [
+        "computer-science"
+      ],
+      "name": "Современная веб-разработка",
+      "year": "2026",
+      "semester": "Лето",
+      "levels": [
+        "ДПО"
+      ],
+      "intake": "2026",
+      "launch": "Новый",
+      "groups": 2,
+      "lectures": 2,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 2
+      }
+    },
+    {
+      "id": "spring-2027-math",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Математическое моделирование",
+      "year": "2027",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2027",
+      "launch": "Новый",
+      "groups": 3,
+      "lectures": 3,
+      "seminars": 2,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 2,
+        "Семинарист": 1,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "autumn-2027-math",
+      "directionIds": [
+        "mathematics"
+      ],
+      "name": "Прикладная статистика",
+      "year": "2027",
+      "semester": "Осень",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2027",
+      "launch": "Новый",
+      "groups": 2,
+      "lectures": 2,
+      "seminars": 1,
+      "plan": {
+        "Лид курса": 1,
+        "Автор курса": 0,
+        "Лектор": 1,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    },
+    {
+      "id": "a334fcab-3e08-4ac0-911d-48f22e9d609b",
+      "name": "Математическое моделирование",
+      "directionIds": [
+        "mathematics"
+      ],
+      "year": "2027",
+      "semester": "Весна",
+      "levels": [
+        "МАГ"
+      ],
+      "intake": "2027",
+      "launch": "Новый",
+      "groups": 0,
+      "lectures": 0,
+      "seminars": 0,
+      "plan": {
+        "Лид курса": 0,
+        "Автор курса": 0,
+        "Лектор": 0,
+        "Семинарист": 0,
+        "Ассистент": 0
+      }
+    }
+  ],
+  "people": [
+    {
+      "name": "Ветров Артём Павлович",
+      "employeeId": "staff-1",
+      "status": "Оформлен",
+      "positionType": "Новый найм",
+      "employmentType": "",
+      "masterId": "",
+      "candyUrl": "",
+      "jiraUrl": "https://example.com/tasks/demo-101",
+      "tworkUrl": "",
+      "employmentCondition": "",
+      "passUrl": "https://example.com/passes/demo-101",
+      "coordinatorId": "staff-3",
+      "online": true,
+      "offline": true,
+      "questionnaire": "Заполнена",
+      "notes": "Готов вести лекции и участвовать в разработке программы курса.",
+      "startDate": "2026-09-10",
+      "pairs": "10",
+      "schedule": "На уточнении",
+      "history": "Новый",
+      "comment": "",
+      "telegram": "@artem_demo",
+      "email": "artem.vetrov@example.com",
+      "universityEmail": "",
+      "id": "artem-vetrov",
+      "contactsNew": false
+    },
+    {
+      "name": "Луговая Марина Игоревна",
+      "employeeId": "staff-2",
+      "status": "Оформлен",
+      "positionType": "Новый найм",
+      "employmentType": "",
+      "masterId": "",
+      "candyUrl": "",
+      "jiraUrl": "",
+      "tworkUrl": "",
+      "employmentCondition": "",
+      "passUrl": "",
+      "coordinatorId": "staff-3",
+      "online": false,
+      "offline": false,
+      "questionnaire": "Направлена",
+      "notes": "",
+      "startDate": "",
+      "pairs": "4",
+      "schedule": "Не заходили",
+      "history": "Сотрудничал на этом курсе",
+      "comment": "",
+      "telegram": "",
+      "email": "marina.lugovaya@example.com",
+      "universityEmail": "",
+      "id": "marina-lugovaya",
+      "contactsNew": false
+    },
+    {
+      "name": "Берестов Кирилл Максимович",
+      "employeeId": "",
+      "status": "Трудоустройство",
+      "positionType": "Новый найм",
+      "employmentType": "",
+      "masterId": "",
+      "candyUrl": "https://example.com/candidates/demo-103",
+      "jiraUrl": "",
+      "tworkUrl": "",
+      "employmentCondition": "",
+      "passUrl": "",
+      "coordinatorId": "staff-4",
+      "online": false,
+      "offline": false,
+      "questionnaire": "—",
+      "notes": "",
+      "startDate": "",
+      "pairs": "",
+      "schedule": "Не заходили",
+      "history": "Новый",
+      "comment": "",
+      "telegram": "@kirill_demo",
+      "email": "",
+      "universityEmail": "",
+      "id": "kirill-berestov",
+      "contactsNew": true
+    },
+    {
+      "name": "Родникова Алина Денисовна",
+      "employeeId": "",
+      "status": "Новый",
+      "positionType": "Новый найм",
+      "employmentType": "",
+      "masterId": "",
+      "candyUrl": "",
+      "jiraUrl": "",
+      "tworkUrl": "",
+      "employmentCondition": "",
+      "passUrl": "",
+      "coordinatorId": "",
+      "online": false,
+      "offline": false,
+      "questionnaire": "—",
+      "notes": "",
+      "startDate": "",
+      "pairs": "",
+      "schedule": "Не заходили",
+      "history": "Новый",
+      "comment": "",
+      "telegram": "",
+      "email": "",
+      "universityEmail": "",
+      "id": "alina-rodnikova",
+      "contactsNew": false
+    },
+    {
+      "name": "Озерский Тимофей Романович",
+      "employeeId": "staff-3",
+      "status": "Оформлен",
+      "positionType": "Новый найм",
+      "employmentType": "",
+      "masterId": "",
+      "candyUrl": "",
+      "jiraUrl": "",
+      "tworkUrl": "",
+      "employmentCondition": "",
+      "passUrl": "",
+      "coordinatorId": "",
+      "online": false,
+      "offline": false,
+      "questionnaire": "—",
+      "notes": "",
+      "startDate": "",
+      "pairs": "",
+      "schedule": "Не заходили",
+      "history": "Новый",
+      "comment": "",
+      "telegram": "",
+      "email": "timofey.ozersky@example.com",
+      "universityEmail": "",
+      "id": "timofey-ozersky",
+      "contactsNew": false
+    }
+  ],
+  "assignments": [
+    {
+      "id": "a1",
+      "courseId": "business-math",
+      "personId": "artem-vetrov",
+      "role": "Лектор"
+    },
+    {
+      "id": "a2",
+      "courseId": "business-math",
+      "personId": "kirill-berestov",
+      "role": "Семинарист"
+    },
+    {
+      "id": "a3",
+      "courseId": "business-math",
+      "personId": "marina-lugovaya",
+      "role": "Лид курса"
+    },
+    {
+      "id": "a4",
+      "courseId": "financial-math",
+      "personId": "artem-vetrov",
+      "role": "Лектор"
+    },
+    {
+      "id": "a5",
+      "courseId": "financial-math",
+      "personId": "alina-rodnikova",
+      "role": "Ассистент"
+    },
+    {
+      "id": "a6",
+      "courseId": "databases",
+      "personId": "timofey-ozersky",
+      "role": "Лид курса"
+    },
+    {
+      "id": "a7",
+      "courseId": "management",
+      "personId": "marina-lugovaya",
+      "role": "Автор курса"
+    },
+    {
+      "id": "a8",
+      "courseId": "spring-2027-math",
+      "personId": "artem-vetrov",
+      "role": "Лектор",
+      "positionType": "Оформлен"
+    },
+    {
+      "id": "a9",
+      "courseId": "autumn-2027-math",
+      "personId": "artem-vetrov",
+      "role": "Лектор",
+      "positionType": "Переоформление (ДС)"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ function readVersion() {
 
 export function usePrototypeVersion() {
   const { pathname } = useLocation();
-  const onV2Home = pathname === '/2' || pathname === '/2/';
+  const explicit = pathname === '/2' || pathname.startsWith('/2/') ? 'v2' : pathname === '/' ? 'base' : null;
   const [version, setVersion] = useState(readVersion);
 
   useEffect(() => {
@@ -21,10 +21,10 @@ export function usePrototypeVersion() {
   }, []);
 
   useEffect(() => {
-    if (onV2Home && readVersion() !== 'v2') setPrototypeVersion('v2');
-  }, [onV2Home]);
+    if (explicit && readVersion() !== explicit) setPrototypeVersion(explicit);
+  }, [explicit]);
 
-  return onV2Home ? 'v2' : version;
+  return explicit || version;
 }
 
 export function setPrototypeVersion(version: 'base' | 'v2') {

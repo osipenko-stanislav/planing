@@ -23,7 +23,8 @@ async function scenario(page: Page, version: 'v1' | 'v2') {
     await page.getByRole('option', {name: value, exact: true}).click();
   }
   await page.getByRole('button', {name: 'Добавить курс', exact: true}).click();
-  await expect(page.locator('.person-row')).toHaveCount(8);
+  await expect(page.locator('.vacancy-row')).toHaveCount(8);
+  await expect(page.locator('.person-row')).toHaveCount(0);
   const id = new URL(page.url()).pathname.split('/').at(-1)!;
   const stored = await page.evaluate(courseId => {
     const db = JSON.parse(localStorage.getItem('cu-staff-planning:v1')!);
@@ -47,6 +48,10 @@ async function scenario(page: Page, version: 'v1' | 'v2') {
   await page.getByRole('button', {name: 'Сохранить', exact: true}).click();
   await page.getByRole('link', {name: 'Редактировать данные'}).click();
   await expect(page.getByLabel('Личная почта', {exact: true})).toHaveValue('acceptance@example.com');
+  await page.goto('/courses/' + id);
+  await expect(page.locator('.person-row')).toHaveCount(1);
+  await expect(page.locator('.vacancy-row')).toHaveCount(7);
+  await expect(page.locator('.gauge-legend b')).toHaveText(['0','1','7']);
 }
 
 test('V1 end-to-end course and candidate scenario', async ({page}) => scenario(page, 'v1'));

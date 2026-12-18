@@ -1,0 +1,1778 @@
+[
+  {
+    "v": "v1",
+    "kind": "valid",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "filled": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Оффер принят",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Тип оформления",
+        "id": "employmentType",
+        "value": "ТД",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "Ветров Артём Павлович",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "https://candy.example/candidates/1",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "https://jira.example/browse/DEMO-1",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "@artem_demo",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "artem.vetrov@example.com",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "afterUrl": "http://127.0.0.1:5173/people/55ef26a3-5154-4ee3-8d76-faa0a3eb62d8?course=business-math"
+  },
+  {
+    "v": "v1",
+    "kind": "invalid",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "after": {
+      "fields": [
+        {
+          "label": "Тип позиции",
+          "id": "positionType",
+          "value": "Новый найм\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Статус найма",
+          "id": "status",
+          "value": "Создан",
+          "readOnly": true,
+          "disabled": false
+        },
+        {
+          "label": "Кандидат",
+          "id": "name",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Карточка кандидата в Candy *",
+          "id": "candyUrl",
+          "value": "https://candy.example/candidates/999",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Jira-таска по кандидату",
+          "id": "jiraUrl",
+          "value": "https://jira.example/browse/DEMO-999",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Заявка на пропуск",
+          "id": "passUrl",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Ответственный координатор",
+          "id": "coordinatorId",
+          "value": "Выбери из списка\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Онбординг онлайн",
+          "id": "online",
+          "value": "on",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Онбординг офлайн",
+          "id": "offline",
+          "value": "on",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Анкета ППС",
+          "id": "questionnaire",
+          "value": "—\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Заметки",
+          "id": "notes",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Количество пар в неделю",
+          "id": "pairs",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Пожелания по расписанию",
+          "id": "schedule",
+          "value": "Не заходили\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "История сотрудничества",
+          "id": "history",
+          "value": "Новый\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Комментарий по сотрудничеству",
+          "id": "comment",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Telegram",
+          "id": "telegram",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Личная почта",
+          "id": "email",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        }
+      ],
+      "errors": [
+        "Карточка кандидата не найдена"
+      ]
+    }
+  },
+  {
+    "v": "v1",
+    "kind": "employee",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "required": [
+      "Выбери сотрудника"
+    ],
+    "afterUrl": "http://127.0.0.1:5173/people/df90e3bd-97c8-4960-8830-79cd0c053072?course=business-math"
+  },
+  {
+    "v": "v2",
+    "kind": "valid",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "filled": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Оффер принят",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Тип оформления",
+        "id": "employmentType",
+        "value": "ТД",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "Ветров Артём Павлович",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "https://candy.example/candidates/1",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "https://jira.example/browse/DEMO-1",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "@artem_demo",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "artem.vetrov@example.com",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "afterUrl": "http://127.0.0.1:5173/people/7b056965-6f39-4475-be1f-b01811ca32c3?course=business-math"
+  },
+  {
+    "v": "v2",
+    "kind": "invalid",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "after": {
+      "fields": [
+        {
+          "label": "Тип позиции",
+          "id": "positionType",
+          "value": "Новый найм\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Статус найма",
+          "id": "status",
+          "value": "Создан",
+          "readOnly": true,
+          "disabled": false
+        },
+        {
+          "label": "Кандидат",
+          "id": "name",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Карточка кандидата в Candy *",
+          "id": "candyUrl",
+          "value": "https://candy.example/candidates/999",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Jira-таска по кандидату",
+          "id": "jiraUrl",
+          "value": "https://jira.example/browse/DEMO-999",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Заявка на пропуск",
+          "id": "passUrl",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Ответственный координатор",
+          "id": "coordinatorId",
+          "value": "Выбери из списка\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Онбординг онлайн",
+          "id": "online",
+          "value": "on",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Онбординг офлайн",
+          "id": "offline",
+          "value": "on",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Анкета ППС",
+          "id": "questionnaire",
+          "value": "—\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Заметки",
+          "id": "notes",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Количество пар в неделю",
+          "id": "pairs",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Пожелания по расписанию",
+          "id": "schedule",
+          "value": "Не заходили\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "История сотрудничества",
+          "id": "history",
+          "value": "Новый\n⌄",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Комментарий по сотрудничеству",
+          "id": "comment",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Telegram",
+          "id": "telegram",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        },
+        {
+          "label": "Личная почта",
+          "id": "email",
+          "value": "",
+          "readOnly": false,
+          "disabled": false
+        }
+      ],
+      "errors": [
+        "Карточка кандидата не найдена"
+      ]
+    }
+  },
+  {
+    "v": "v2",
+    "kind": "employee",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "required": [
+      "Выбери сотрудника"
+    ],
+    "afterUrl": "http://127.0.0.1:5173/people/0f85552b-0cfd-4fe2-b4f9-7f7e7749a497?course=business-math"
+  },
+  {
+    "v": "v2",
+    "kind": "ds",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "beforeTwork": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Переоформление (ДС)\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "Ветров Артём Павлович",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "https://candy.example/candidates/1",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Запрос в T-work *",
+        "id": "tworkUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Условие оформления",
+        "id": "employmentCondition",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "@artem_demo",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "artem.vetrov@example.com",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "required": []
+  },
+  {
+    "v": "v2",
+    "kind": "foreign",
+    "initial": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Jira-таска по кандидату",
+        "id": "jiraUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "beforeTwork": [
+      {
+        "label": "Тип позиции",
+        "id": "positionType",
+        "value": "Новый найм (Иностранный гражданин)\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Статус найма",
+        "id": "status",
+        "value": "Создан\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Кандидат",
+        "id": "name",
+        "value": "Ветров Артём Павлович",
+        "readOnly": true,
+        "disabled": false
+      },
+      {
+        "label": "Карточка кандидата в Candy *",
+        "id": "candyUrl",
+        "value": "https://candy.example/candidates/1",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Запрос в T-work *",
+        "id": "tworkUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Условие оформления",
+        "id": "employmentCondition",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заявка на пропуск",
+        "id": "passUrl",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Ответственный координатор",
+        "id": "coordinatorId",
+        "value": "Выбери из списка\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг онлайн",
+        "id": "online",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Онбординг офлайн",
+        "id": "offline",
+        "value": "on",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Анкета ППС",
+        "id": "questionnaire",
+        "value": "—\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Заметки",
+        "id": "notes",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Количество пар в неделю",
+        "id": "pairs",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Пожелания по расписанию",
+        "id": "schedule",
+        "value": "Не заходили\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "История сотрудничества",
+        "id": "history",
+        "value": "Новый\n⌄",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Комментарий по сотрудничеству",
+        "id": "comment",
+        "value": "",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Telegram",
+        "id": "telegram",
+        "value": "@artem_demo",
+        "readOnly": false,
+        "disabled": false
+      },
+      {
+        "label": "Личная почта",
+        "id": "email",
+        "value": "artem.vetrov@example.com",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "required": []
+  }
+]

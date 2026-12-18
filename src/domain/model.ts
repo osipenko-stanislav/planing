@@ -33,29 +33,76 @@ export const personSchema = z.object({
   telegram: z.string().refine(v => !v || /^@[a-zA-Z0-9_]+$/.test(v), 'Введи Telegram в формате @username'),
   email: optionalEmail, universityEmail: optionalEmail,
 }).superRefine((v, ctx) => {
-  if (isEmployee(v.status) && !v.employeeId) ctx.addIssue({ code: 'custom', path: ['employeeId'], message: 'Выбери сотрудника' });
-  if (v.positionType !== 'Оформлен' && !v.jiraUrl && !v.tworkUrl) ctx.addIssue({ code: 'custom', path: ['jiraUrl'], message: 'Укажи Jira-таску или ссылку из T-work' });
-  if (v.positionType !== 'Оформлен' && !['Переоформление (ДС)', 'Новый найм (иностранный гражданин)'].includes(v.positionType) && !v.candyUrl) ctx.addIssue({ code: 'custom', path: ['candyUrl'], message: 'Укажи карточку кандидата в Candy' });
+  if (v.positionType === 'Оформлен' && !v.employeeId) ctx.addIssue({ code: 'custom', path: ['employeeId'], message: 'Выбери сотрудника' });
+  const manual = ['Переоформление (ДС)', 'Новый найм (иностранный гражданин)'].includes(v.positionType);
+  if (manual && !v.tworkUrl) ctx.addIssue({code:'custom',path:['tworkUrl'],message:'Укажи запрос в T-work'});
+  if (!manual && v.positionType !== 'Оформлен' && !v.jiraUrl) ctx.addIssue({ code: 'custom', path: ['jiraUrl'], message: 'Укажи Jira-таску' });
+  if (v.positionType !== 'Оформлен' && !manual && !v.candyUrl) ctx.addIssue({ code: 'custom', path: ['candyUrl'], message: 'Укажи карточку кандидата в Candy' });
 });
 export type PersonFields = z.infer<typeof personSchema>;
-export type Person = PersonFields & { id: string; contactsNew: boolean };
+export type Person = PersonFields & { id: string; contactsNew: boolean; profile?: { active: boolean; title: string; contract: string; from: string; to: string; negotiator: string } };
 export type Role = typeof roles[number];
 export type DirectoryPerson = { id: string; name: string; email: string; employmentType?: typeof employmentTypes[number] };
 export type Direction = { id: string; name: string; team: Record<string, string> };
 export type Course = { id: string; lmsId?: string; directionIds: string[]; name: string; year: string; semester: string; levels: string[]; intake: string; launch: string; groups: number; lectures: number; seminars: number; plan: Record<Role, number> };
-export type Assignment = { id: string; personId: string; courseId: string; role: Role; positionType?: typeof positionTypes[number] };
+export type Assignment = { id: string; personId: string | null; details?: Partial<PersonFields>; pay?: string; courseId: string; role: Role; positionType?: typeof positionTypes[number] };
 export type Database = { version: 1; directions: Direction[]; courses: Course[]; people: Person[]; assignments: Assignment[]; directory: DirectoryPerson[] };
 export const emptyPerson: PersonFields = { name: '', employeeId: '', status: 'Создан', positionType: 'Новый найм', employmentType: '', masterId: '', candyUrl: '', jiraUrl: '', tworkUrl: '', employmentCondition: '', passUrl: '', coordinatorId: '', online: false, offline: false, questionnaire: '—', notes: '', startDate: '', pairs: '', schedule: 'Не заходили', history: 'Новый', comment: '', telegram: '', email: '', universityEmail: '' };
 export type StaffingFilters = { positionTypes?: string[]; employmentTypes?: string[]; roles?: string[] };
+export function assignedPerson(db: Database, a: Assignment) {
+  const person = db.people.find(p => p.id === a.personId);
+  if (!person) return undefined;
+  return { ...person, ...a.details, positionType: a.positionType || person.positionType };
+}
+
+export function currentPositions(db: Database, courseId: string) {
+  return db.assignments.filter(a => a.courseId === courseId && occupiesVacancy(assignedPerson(db, a)?.status || ''));
+}
+
+// Older saves may contain both an empty person and an assignment for the same vacancy.
+export function reconcilePositions(db: Database): Database {
+  const placeholders = new Set(db.people.filter(p => !p.profile && Object.keys(emptyPerson).every(key =>
+    key === 'positionType' || p[key as keyof PersonFields] === emptyPerson[key as keyof PersonFields])).map(p => p.id));
+  const people = db.people.filter(p => !placeholders.has(p.id));
+  const assignments = db.assignments.map(a => {
+    if (!a.personId || !placeholders.has(a.personId)) return a;
+    const original = db.people.find(p => p.id === a.personId);
+    return { ...a, personId: null, positionType: a.positionType || original?.positionType as Assignment['positionType'] };
+  });
+  const next = { ...db, people, assignments };
+  const removed = new Set<string>();
+  const courses = db.courses.map(course => {
+    const positions = currentPositions(next, course.id);
+    const plan = { ...course.plan };
+    for (const role of roles) {
+      const group = positions.filter(a => a.role === role);
+      const empty = group.filter(a => !a.personId);
+      // Preserve real assignments even in legacy saves with an overfilled plan.
+      const filled = group.length - empty.length;
+      plan[role] = Math.max(plan[role], filled);
+      empty.slice(plan[role] - filled).forEach(a => removed.add(a.id));
+      for (let i = group.length; i < plan[role]; i++) {
+        assignments.push({ id: `slot-${course.id}-${roles.indexOf(role)}-${i}-${assignments.length}`, courseId: course.id, role, personId: null, positionType: 'Новый найм' });
+      }
+    }
+    return { ...course, plan };
+  });
+  return { ...next, courses, assignments: assignments.filter(a => !removed.has(a.id)) };
+}
+
+export function staffingRows(db: Database, courseIds: string[], filters: StaffingFilters = {}) {
+  return db.courses.filter(c => courseIds.includes(c.id)).flatMap(course =>
+    currentPositions(db, course.id).map(assignment => ({ course, assignment, person: assignedPerson(db, assignment) }))
+  ).filter(({assignment, person}) =>
+    (!filters.roles?.length || filters.roles.includes(assignment.role)) &&
+    (!filters.positionTypes?.length || filters.positionTypes.includes(assignment.positionType || person?.positionType || '')) &&
+    (!filters.employmentTypes?.length || filters.employmentTypes.includes(person?.employmentType || '')));
+}
+
 export function staffing(db: Database, courseIds: string[], filters: StaffingFilters = {}) {
-  const assignments = db.assignments.filter(a => courseIds.includes(a.courseId) && (!filters.roles?.length || filters.roles.includes(a.role)) && (() => { const person = db.people.find(p => p.id === a.personId); const positionType = a.positionType || person?.positionType; return person && (!filters.positionTypes?.length || filters.positionTypes.includes(positionType || '')) && (!filters.employmentTypes?.length || filters.employmentTypes.includes(person.employmentType)); })());
-  const employees = assignments.filter(a => isEmployee(db.people.find(p => p.id === a.personId)?.status || '')).length;
-  const candidates = assignments.filter(a => { const status = db.people.find(p => p.id === a.personId)?.status || ''; return !isEmployee(status) && status !== 'Создан' && occupiesVacancy(status); }).length;
-  const selectedRoles: Role[] = filters.roles?.length ? roles.filter(role => filters.roles?.includes(role)) : [...roles];
-  const plan = db.courses.filter(c => courseIds.includes(c.id)).reduce((n, c) => n + selectedRoles.reduce((sum, role) => sum + c.plan[role], 0), 0);
-  const open = db.courses.filter(c => courseIds.includes(c.id)).reduce((total, course) => total + selectedRoles.reduce((sum, role) => {
-    const roleAssignments = assignments.filter(a => a.courseId === course.id && a.role === role);
-    return sum + Math.max(0, course.plan[role] - roleAssignments.filter(a => occupiesVacancy(db.people.find(p => p.id === a.personId)?.status || '') && db.people.find(p => p.id === a.personId)?.status !== 'Создан').length);
-  }, 0), 0);
-  return { employees, candidates, plan, open, percent: plan ? Math.round(employees / plan * 100) : 0 };
+  const rows = staffingRows(db, courseIds, filters);
+  const employees = rows.filter(r => r.person && isEmployee(r.person.status)).length;
+  const open = rows.filter(r => !r.person).length;
+  const plan = rows.length;
+  return { employees, candidates: plan - employees - open, plan, open, percent: plan ? Math.round(employees / plan * 100) : 0 };
 }

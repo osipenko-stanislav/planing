@@ -28,13 +28,14 @@ test.use({ channel: 'chrome' }); test('navigation, validation, persistence and s
   await expect(page.getByRole('link', { name: 'changed@example.com' })).toBeVisible();
   await page.getByRole('button', { name: 'Взять в работу' }).click();
   await expect(page.getByRole('tab', { name: /Контакты/ })).not.toContainText('Новый');
-  await page.locator('#main').getByRole('link', { name: 'Математическое моделирование', exact: true }).click();
+  await expect(page.locator('.related-courses')).toHaveCount(0);
+  await page.locator('.breadcrumbs').getByRole('link', {name:'Математическое моделирование'}).click();
   await page.getByRole('link', { name: /Ветров Артём Павлович/ }).click();
   await expect(page.getByText('Изменения для проверки сохранения')).toBeVisible();
   await page.goto('/directions/mathematics');
   await expect(page.getByRole('heading', { name: 'Математика' })).toBeVisible();
-  const counts = await page.evaluate(() => { const db = JSON.parse(localStorage.getItem('cu-staff-planning:v1')!); return { people: db.people.length, assignments: db.assignments.length }; });
-  expect(counts).toEqual({ people: 6, assignments: 10 }); expect(errors).toEqual([]);
+  const counts = await page.evaluate(() => { const db = JSON.parse(localStorage.getItem('cu-staff-planning:v1')!); return { people: db.people.filter((p: any) => p.id === 'artem-vetrov').length, assignments: db.assignments.filter((a: any) => a.personId === 'artem-vetrov').length }; });
+  expect(counts).toEqual({ people: 1, assignments: 5 }); expect(errors).toEqual([]);
 });
 test('required links and unsaved changes', async ({page}) => {
  await page.goto('/people/new?course=spring-2027-math');
@@ -50,7 +51,7 @@ test('required links and unsaved changes', async ({page}) => {
  await expect(page).toHaveURL(/courses/);
 });
 test('localStorage error preserves input and reports failure', async ({ page }) => {
-  await page.goto('/people/alina-rodnikova/edit?course=financial-math');
+  await page.goto('/people/alina-rodnikova/edit?course=spring-2027-math');
   await page.getByLabel('Карточка кандидата в Candy *',{exact:true}).fill('https://candy.example/candidates/2'); await page.getByLabel('Jira-таска по кандидату',{exact:true}).fill('https://jira.example/browse/DEMO-1'); await page.getByLabel('Заметки', { exact: true }).fill('Данные не должны потеряться');
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('Quota exceeded', 'QuotaExceededError'); }; });
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
